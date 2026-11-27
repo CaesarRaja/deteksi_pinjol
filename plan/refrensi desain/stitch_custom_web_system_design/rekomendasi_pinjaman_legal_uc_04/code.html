@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>PinjolLegal - Sistem Rekomendasi Pinjaman Online Legal</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"primary":"#001428","inverse-on-surface":"#eff1f3","on-surface-variant":"#43474d","tertiary-container":"#002e1d","secondary":"#1d4ed8","error-container":"#ffdad6","outline-variant":"#c3c6ce","background":"#f7f9fb","secondary-fixed-dim":"#b7c4ff","surface-dim":"#d8dadc","tertiary":"#00170c","on-tertiary-container":"#00a270","tertiary-fixed":"#6ffbbe","on-error-container":"#93000a","on-primary-fixed-variant":"#314863","on-tertiary":"#ffffff","surface-bright":"#f7f9fb","primary-container":"#0f2942","primary-fixed":"#d1e4ff","on-surface":"#191c1e","tertiary-fixed-dim":"#4edea3","on-secondary-fixed":"#001551","outline":"#74777e","surface-container-high":"#e6e8ea","on-secondary-container":"#fffbff","surface-container-low":"#f2f4f6","surface-variant":"#e0e3e5","on-primary-container":"#7991af","surface-container":"#eceef0","primary-fixed-dim":"#b0c9e8","on-background":"#191c1e","on-secondary":"#ffffff","on-primary-fixed":"#011d35","inverse-surface":"#2d3133","surface-container-lowest":"#ffffff","on-error":"#ffffff","surface-container-highest":"#e0e3e5","on-tertiary-fixed-variant":"#005236","secondary-container":"#4069f2","on-tertiary-fixed":"#002113","inverse-primary":"#b0c9e8","secondary-fixed":"#dce1ff","on-primary":"#ffffff","error":"#ba1a1a","on-secondary-fixed-variant":"#0039b5","surface":"#f7f9fb","surface-tint":"#49607c"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-lg":"1.5rem","space-md":"1rem","space-xs":"0.25rem","margin":"2rem","gutter":"1.5rem","space-sm":"0.5rem","space-xl":"2rem"},"fontFamily":{"label-lg":["Inter"],"body-lg":["Inter"],"headline-md":["Plus Jakarta Sans"],"label-sm":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"title-md":["Inter"],"title-lg":["Plus Jakarta Sans"],"body-md":["Inter"],"body-sm":["Inter"],"headline-lg":["Plus Jakarta Sans"],"label-md":["Inter"]},"fontSize":{"label-lg":["14px",{"lineHeight":"20px","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col pt-space-lg pb-space-xl"><div class="px-space-lg mb-space-xl flex items-center gap-space-sm"><span class="material-symbols-outlined text-secondary text-[24px]">verified_user</span><span class="font-headline-sm text-headline-sm text-primary">PinjolLegal</span></div><nav class="flex-1 px-space-md flex flex-col gap-space-xs overflow-y-auto" data-active-classes="bg-primary-container text-on-primary-container font-bold"><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="verifikasi-identitas" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">badge</span>Verifikasi Identitas</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="profil-&amp;-kebutuhan" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">tune</span>Profil &amp; Kebutuhan</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="cek-legalitas-pinjol" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">fact_check</span>Cek Legalitas Pinjol</a><a aria-current="page" class="flex items-center px-space-md py-space-sm rounded-xl transition-all bg-primary-container text-on-primary-container font-bold" data-path="rekomendasi-pinjaman" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">recommend</span>Rekomendasi Pinjaman</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="laporan-&amp;-riwayat" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">history</span>Laporan &amp; Riwayat</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="edukasi-risiko" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">school</span>Edukasi Risiko</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="portal-penyelenggara-&amp;-ojk" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">account_balance</span>Portal Penyelenggara &amp; OJK</a></nav></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-margin flex items-center justify-between"><div class="flex items-center gap-space-md"><img alt="Logo PinjolLegal" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqV0SLRc6jiP0aP6T0VPqy8Mu7loAgWpzI-PTXWmY4Erf3gC4PFrRk-mAeXRbBD4sh9ljD-VnwjnK8Ri4o60qtTIALcRKKGOPxwd_s_wrKeTbWt3SnI-Rezcky2Q-g3KwIWrP8ABxb-VG01g5UOYeAlQvMeZft-l5c-tfLqt5AEyFbLnu05x5t5IVnO9AHojm58wkfCostrdsFhUqrOzVUSdK4uIox2aoOjEl4DfU"/><span class="font-title-md text-title-md text-primary hidden sm:inline">Sistem Rekomendasi Pinjaman Online Legal</span></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">verified</span><span>Terverifikasi OJK</span></div><div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">how_to_reg</span><span>Status: Terverifikasi</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface w-full px-margin"><div class="flex flex-col w-full gap-space-xl pb-space-xl">
+<!-- Top Section: Active User Profile & Criteria Weights -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-stretch">
+<!-- Active Profile Card (8 cols) -->
+<div class="lg:col-span-8 bg-primary text-on-primary rounded-xl p-space-xl shadow-md relative overflow-hidden flex flex-col justify-between">
+<div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-secondary/20 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-wrap items-center justify-between gap-space-md mb-space-lg">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary-fixed text-[20px]" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary-fixed">Ringkasan Profil Pengguna Aktif</span>
+</div>
+<a class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-primary-container text-primary-fixed font-label-md text-label-md hover:bg-secondary hover:text-on-secondary transition-colors" href="#">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>Ubah Profil &amp; Kebutuhan</span>
+</a>
+</div>
+<div class="relative z-10 grid grid-cols-1 sm:grid-cols-3 gap-space-lg">
+<div class="bg-primary-container/70 rounded-xl p-space-md flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-primary-fixed-dim">Jumlah Pinjaman</span>
+<span class="font-headline-md text-headline-md text-on-primary tabular-nums">Rp 10.000.000</span>
+<span class="font-body-sm text-body-sm text-on-primary-container">Kebutuhan dana utama</span>
+</div>
+<div class="bg-primary-container/70 rounded-xl p-space-md flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-primary-fixed-dim">Tenor Pinjaman</span>
+<span class="font-headline-md text-headline-md text-on-primary tabular-nums">12 Bulan</span>
+<span class="font-body-sm text-body-sm text-on-primary-container">Cicilan bulanan tetap</span>
+</div>
+<div class="bg-primary-container/70 rounded-xl p-space-md flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-primary-fixed-dim">Profil Risiko</span>
+<div class="flex items-center gap-space-sm mt-space-xs">
+<span class="font-headline-md text-headline-md text-on-primary">Rendah</span>
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">shield</span>
+<span>Aman</span>
+</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-primary-container">Prioritas bunga rendah</span>
+</div>
+</div>
+</div>
+<!-- Criteria Weighting Card (4 cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between gap-space-md">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">Pembobotan Kriteria</span>
+<h2 class="font-title-md text-title-md text-primary mt-0.5">Metode Skor Kecocokan</h2>
+</div>
+<span class="material-symbols-outlined text-secondary text-[22px]">analytics</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-md text-label-md">
+<span class="text-on-surface">Bunga (%)</span>
+<span class="text-primary font-bold tabular-nums">35%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 35%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-md text-label-md">
+<span class="text-on-surface">Biaya Layanan (Rp)</span>
+<span class="text-primary font-bold tabular-nums">25%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-secondary-container rounded-full" style="width: 25%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-md text-label-md">
+<span class="text-on-surface">Tenor Maksimal</span>
+<span class="text-primary font-bold tabular-nums">20%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-on-tertiary-container rounded-full" style="width: 20%"></div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<div class="flex justify-between font-label-md text-label-md">
+<span class="text-on-surface">Plafon (Rp)</span>
+<span class="text-primary font-bold tabular-nums">20%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+<div class="h-full bg-surface-tint rounded-full" style="width: 20%"></div>
+</div>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Diurutkan otomatis berdasarkan kesesuaian profil risiko rendah &amp; efisiensi biaya total.
+      </p>
+</div>
+</section>
+<!-- Main Section: Ranked Legal Loan Products -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Hasil Perhitungan UC-04 &amp; UC-14</span>
+<h2 class="font-headline-md text-headline-md text-primary mt-0.5">Peringkat Produk Pinjaman Legal Berizin OJK</h2>
+</div>
+<div class="flex items-center gap-space-sm bg-surface-container-lowest px-space-md py-space-sm rounded-xl shadow-sm">
+<span class="material-symbols-outlined text-on-tertiary-container text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="font-label-md text-label-md text-on-surface">Menampilkan <strong>4 Penyelenggara</strong> Terverifikasi OJK</span>
+</div>
+</div>
+<!-- Rank #1 Featured Card -->
+<article class="bg-surface-container-lowest rounded-xl p-space-xl shadow-md flex flex-col gap-space-lg relative overflow-hidden">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-lg">
+<div class="flex items-start gap-space-md min-w-0">
+<div class="flex-shrink-0 w-12 h-12 rounded-xl bg-secondary text-on-secondary flex flex-col items-center justify-center shadow-sm">
+<span class="font-label-sm text-label-sm leading-none">RANK</span>
+<span class="font-headline-sm text-headline-sm leading-none">#1</span>
+</div>
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-space-sm">
+<h3 class="font-headline-sm text-headline-sm text-primary truncate">Kredit Pintar Reguler</h3>
+<span class="inline-flex items-center gap-1 px-space-md py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Berizin OJK</span>
+</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">PT Kredit Pintar Indonesia • No. KEP-83/D.05/2019</p>
+</div>
+</div>
+<!-- Final Score Gauge -->
+<div class="flex items-center gap-space-md bg-surface-container-low px-space-lg py-space-sm rounded-xl self-start lg:self-auto">
+<div class="relative w-12 h-12 flex items-center justify-center">
+<svg class="w-12 h-12 -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-high" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="94.8, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-label-sm text-label-sm text-primary font-bold tabular-nums">94.8</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Nilai Akhir</span>
+<span class="font-title-md text-title-md text-primary tabular-nums">94.8 / 100</span>
+</div>
+</div>
+</div>
+<!-- Financial Criteria Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md bg-surface-container-low rounded-xl p-space-md">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bunga (%)</span>
+<span class="font-title-lg text-title-lg text-primary tabular-nums">0,25% / hari</span>
+<span class="font-body-sm text-body-sm text-on-tertiary-container">Sesuai batas AFPI</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Biaya Layanan (Rp)</span>
+<span class="font-title-lg text-title-lg text-primary tabular-nums">Rp 150.000</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Flat 1,5% di awal</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tenor Maksimal</span>
+<span class="font-title-lg text-title-lg text-primary tabular-nums">12 Bulan</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cocok dengan target</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Plafon (Rp)</span>
+<span class="font-title-lg text-title-lg text-primary tabular-nums">Rp 20.000.000</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Mencukupi Rp 10 jt</span>
+</div>
+</div>
+<!-- Alasan Rekomendasi -->
+<div class="bg-secondary-fixed/40 rounded-xl p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<span class="font-label-lg text-label-lg font-bold">Alasan Rekomendasi</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+          Memiliki skor kecocokan tertinggi (<strong>94.8</strong>) karena menawarkan <strong>bunga terendah (0,25%/hari)</strong> dan <strong>biaya layanan paling efisien (Rp 150.000)</strong> untuk pinjaman Rp 10.000.000 bertenor 12 bulan. Sangat ideal untuk profil risiko rendah dengan arus kas bulanan yang stabil.
+        </p>
+</div>
+<!-- Actions & Interactive Simulation -->
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-xl bg-surface-container-high text-primary font-label-lg text-label-lg hover:bg-surface-container-highest transition-colors cursor-pointer" onclick="toggleSimulasi('sim-1')" type="button">
+<span class="material-symbols-outlined text-[18px]">calculate</span>
+<span>Simulasi Cicilan</span>
+</button>
+<a class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-xl bg-secondary text-on-secondary font-label-lg text-label-lg hover:bg-primary transition-colors" href="#">
+<span>Lihat Detail &amp; Ajukan</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="hidden bg-surface-container rounded-xl p-space-md grid grid-cols-1 sm:grid-cols-3 gap-space-md" id="sim-1">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Estimasi Cicilan / Bulan</span>
+<p class="font-title-md text-title-md text-primary tabular-nums">Rp 958.333</p>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dana Cair Bersih</span>
+<p class="font-title-md text-title-md text-on-tertiary-container tabular-nums">Rp 9.850.000</p>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Total Pengembalian (12 Bln)</span>
+<p class="font-title-md text-title-md text-primary tabular-nums">Rp 11.500.000</p>
+</div>
+</div>
+</article>
+<!-- Rank #2 Card -->
+<article class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md min-w-0">
+<div class="flex-shrink-0 w-11 h-11 rounded-xl bg-primary-container text-on-primary flex flex-col items-center justify-center">
+<span class="font-label-sm text-label-sm leading-none">RANK</span>
+<span class="font-title-md text-title-md leading-none">#2</span>
+</div>
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-space-sm">
+<h3 class="font-title-lg text-title-lg text-primary truncate">Amartha Modal Kerja</h3>
+<span class="inline-flex items-center gap-1 px-space-md py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Berizin OJK</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">PT Amartha Mikro Fintek • No. KEP-46/D.05/2019</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md bg-surface-container-low px-space-md py-space-xs rounded-xl self-start lg:self-auto">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Nilai Akhir</span>
+<span class="font-title-lg text-title-lg text-primary tabular-nums">89.2 / 100</span>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md bg-surface-container-low rounded-xl p-space-md">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bunga (%)</span>
+<span class="font-title-md text-title-md text-primary tabular-nums">0,28% / hari</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Biaya Layanan (Rp)</span>
+<span class="font-title-md text-title-md text-primary tabular-nums">Rp 200.000</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tenor Maksimal</span>
+<span class="font-title-md text-title-md text-primary tabular-nums">12 Bulan</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Plafon (Rp)</span>
+<span class="font-title-md text-title-md text-primary tabular-nums">Rp 15.000.000</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<span class="font-label-lg text-label-lg font-bold">Alasan Rekomendasi</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+          Menempati peringkat #2 dengan skor <strong>89.2</strong> berkat transparansi biaya admin tetap (Rp 200.000) dan rekam jejak kepatuhan OJK yang kuat. Plafon maksimal Rp 15.000.000 sangat aman untuk kebutuhan Rp 10.000.000.
+        </p>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-xl bg-surface-container-high text-primary font-label-lg text-label-lg hover:bg-surface-container-highest transition-colors cursor-pointer" onclick="toggleSimulasi('sim-2')" type="button">
+<span class="material-symbols-outlined text-[18px]">calculate</span>
+<span>Simulasi Cicilan</span>
+</button>
+<a class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-xl bg-primary text-on-primary font-label-lg text-label-lg hover:bg-secondary transition-colors" href="#">
+<span>Lihat Detail &amp; Ajukan</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="hidden bg-surface-container rounded-xl p-space-md grid grid-cols-1 sm:grid-cols-3 gap-space-md" id="sim-2">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Estimasi Cicilan / Bulan</span>
+<p class="font-title-md text-title-md text-primary tabular-nums">Rp 983.333</p>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dana Cair Bersih</span>
+<p class="font-title-md text-title-md text-on-tertiary-container tabular-nums">Rp 9.800.000</p>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Total Pengembalian (12 Bln)</span>
+<p class="font-title-md text-title-md text-primary tabular-nums">Rp 11.800.000</p>
+</div>
+</div>
+</article>
+<!-- Rank #3 Card -->
+<article class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md min-w-0">
+<div class="flex-shrink-0 w-11 h-11 rounded-xl bg-surface-container-high text-primary flex flex-col items-center justify-center">
+<span class="font-label-sm text-label-sm leading-none">RANK</span>
+<span class="font-title-md text-title-md leading-none">#3</span>
+</div>
+<div class="min-w-0">
+<div class="flex flex-wrap items-center gap-space-sm">
+<h3 class="font-title-lg text-title-lg text-primary truncate">Investree Pinjaman Personal</h3>
+<span class="inline-flex items-center gap-1 px-space-md py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span>Berizin OJK</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">PT Investree Radhika Jaya • No. KEP-45/D.05/2019</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md bg-surface-container-low px-space-md py-space-xs rounded-xl self-start lg:self-auto">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Nilai Akhir</span>
+<span class="font-title-lg text-title-lg text-primary tabular-nums">84.5 / 100</span>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-md bg-surface-container-low rounded-xl p-space-md">
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Bunga (%)</span>
+<span class="font-title-md text-title-md text-primary tabular-nums">0,30% / hari</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Biaya Layanan (Rp)</span>
+<span class="font-title-md text-title-md text-primary tabular-nums">Rp 250.000</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Tenor Maksimal</span>
+<span class="font-title-md text-title-md text-primary tabular-nums">18 Bulan</span>
+</div>
+<div class="flex flex-col gap-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Plafon (Rp)</span>
+<span class="font-title-md text-title-md text-primary tabular-nums">Rp 25.000.000</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-[18px] text-secondary" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+<span class="font-label-lg text-label-lg font-bold">Alasan Rekomendasi</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface">
+          Unggul pada fleksibilitas <strong>tenor maksimal hingga 18 bulan</strong> dan <strong>plafon hingga Rp 25.000.000</strong>. Namun, biaya layanan sedikit lebih tinggi (Rp 250.000) sehingga berada di peringkat #3 dengan skor <strong>84.5</strong>.
+        </p>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<button class="inline-flex items-center gap-space-xs px-space-md py-space-sm rounded-xl bg-surface-container-high text-primary font-label-lg text-label-lg hover:bg-surface-container-highest transition-colors cursor-pointer" onclick="toggleSimulasi('sim-3')" type="button">
+<span class="material-symbols-outlined text-[18px]">calculate</span>
+<span>Simulasi Cicilan</span>
+</button>
+<a class="inline-flex items-center gap-space-xs px-space-lg py-space-sm rounded-xl bg-primary text-on-primary font-label-lg text-label-lg hover:bg-secondary transition-colors" href="#">
+<span>Lihat Detail &amp; Ajukan</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<div class="hidden bg-surface-container rounded-xl p-space-md grid grid-cols-1 sm:grid-cols-3 gap-space-md" id="sim-3">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Estimasi Cicilan / Bulan</span>
+<p class="font-title-md text-title-md text-primary tabular-nums">Rp 1.008.333</p>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Dana Cair Bersih</span>
+<p class="font-title-md text-title-md text-on-tertiary-container tabular-nums">Rp 9.750.000</p>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Total Pengembalian (12 Bln)</span>
+<p class="font-title-md text-title-md text-primary tabular-nums">Rp 12.100.000</p>
+</div>
+</div>
+</article>
+</section>
+<script>
+    function toggleSimulasi(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.toggle('hidden');
+      }
+    }
+  </script>
+</div></main></div></body></html>

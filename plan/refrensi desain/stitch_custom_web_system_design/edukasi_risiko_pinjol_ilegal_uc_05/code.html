@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>PinjolLegal - Sistem Rekomendasi Pinjaman Online Legal</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"primary":"#001428","inverse-on-surface":"#eff1f3","on-surface-variant":"#43474d","tertiary-container":"#002e1d","secondary":"#1d4ed8","error-container":"#ffdad6","outline-variant":"#c3c6ce","background":"#f7f9fb","secondary-fixed-dim":"#b7c4ff","surface-dim":"#d8dadc","tertiary":"#00170c","on-tertiary-container":"#00a270","tertiary-fixed":"#6ffbbe","on-error-container":"#93000a","on-primary-fixed-variant":"#314863","on-tertiary":"#ffffff","surface-bright":"#f7f9fb","primary-container":"#0f2942","primary-fixed":"#d1e4ff","on-surface":"#191c1e","tertiary-fixed-dim":"#4edea3","on-secondary-fixed":"#001551","outline":"#74777e","surface-container-high":"#e6e8ea","on-secondary-container":"#fffbff","surface-container-low":"#f2f4f6","surface-variant":"#e0e3e5","on-primary-container":"#7991af","surface-container":"#eceef0","primary-fixed-dim":"#b0c9e8","on-background":"#191c1e","on-secondary":"#ffffff","on-primary-fixed":"#011d35","inverse-surface":"#2d3133","surface-container-lowest":"#ffffff","on-error":"#ffffff","surface-container-highest":"#e0e3e5","on-tertiary-fixed-variant":"#005236","secondary-container":"#4069f2","on-tertiary-fixed":"#002113","inverse-primary":"#b0c9e8","secondary-fixed":"#dce1ff","on-primary":"#ffffff","error":"#ba1a1a","on-secondary-fixed-variant":"#0039b5","surface":"#f7f9fb","surface-tint":"#49607c"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-lg":"1.5rem","space-md":"1rem","space-xs":"0.25rem","margin":"2rem","gutter":"1.5rem","space-sm":"0.5rem","space-xl":"2rem"},"fontFamily":{"label-lg":["Inter"],"body-lg":["Inter"],"headline-md":["Plus Jakarta Sans"],"label-sm":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"title-md":["Inter"],"title-lg":["Plus Jakarta Sans"],"body-md":["Inter"],"body-sm":["Inter"],"headline-lg":["Plus Jakarta Sans"],"label-md":["Inter"]},"fontSize":{"label-lg":["14px",{"lineHeight":"20px","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col pt-space-lg pb-space-xl"><div class="px-space-lg mb-space-xl flex items-center gap-space-sm"><span class="material-symbols-outlined text-secondary text-[24px]">verified_user</span><span class="font-headline-sm text-headline-sm text-primary">PinjolLegal</span></div><nav class="flex-1 px-space-md flex flex-col gap-space-xs overflow-y-auto" data-active-classes="bg-primary-container text-on-primary-container font-bold"><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="verifikasi-identitas" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">badge</span>Verifikasi Identitas</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="profil-&amp;-kebutuhan" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">tune</span>Profil &amp; Kebutuhan</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="cek-legalitas-pinjol" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">fact_check</span>Cek Legalitas Pinjol</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="rekomendasi-pinjaman" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">recommend</span>Rekomendasi Pinjaman</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="laporan-&amp;-riwayat" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">history</span>Laporan &amp; Riwayat</a><a aria-current="page" class="flex items-center px-space-md py-space-sm rounded-xl transition-all bg-primary-container text-on-primary-container font-bold" data-path="edukasi-risiko" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">school</span>Edukasi Risiko</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="portal-penyelenggara-&amp;-ojk" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">account_balance</span>Portal Penyelenggara &amp; OJK</a></nav></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-margin flex items-center justify-between"><div class="flex items-center gap-space-md"><img alt="Logo PinjolLegal" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqV0SLRc6jiP0aP6T0VPqy8Mu7loAgWpzI-PTXWmY4Erf3gC4PFrRk-mAeXRbBD4sh9ljD-VnwjnK8Ri4o60qtTIALcRKKGOPxwd_s_wrKeTbWt3SnI-Rezcky2Q-g3KwIWrP8ABxb-VG01g5UOYeAlQvMeZft-l5c-tfLqt5AEyFbLnu05x5t5IVnO9AHojm58wkfCostrdsFhUqrOzVUSdK4uIox2aoOjEl4DfU"/><span class="font-title-md text-title-md text-primary hidden sm:inline">Sistem Rekomendasi Pinjaman Online Legal</span></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">verified</span><span>Terverifikasi OJK</span></div><div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">how_to_reg</span><span>Status: Terverifikasi</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface w-full px-margin"><div class="flex flex-col w-full gap-space-xl pb-space-xl">
+<!-- Editorial Top Bar -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-end pt-space-md">
+<div class="lg:col-span-8 flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary bg-secondary-fixed px-space-sm py-space-xs rounded-lg">UC-05 • Literasi Keuangan</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Diperbarui: Oktober 2024</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-primary">Edukasi Risiko &amp; Perlindungan Pinjaman Online</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Pahami perbedaan mendasar antara penyelenggara berizin OJK dan entitas ilegal untuk melindungi data pribadi serta kesehatan finansial Anda.</p>
+</div>
+<div class="lg:col-span-4 flex lg:justify-end">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center gap-space-md w-full lg:w-auto">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed shrink-0">
+<span class="material-symbols-outlined">shield_person</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Kontak Resmi OJK</p>
+<p class="font-title-md text-title-md text-primary truncate">157 / WA 081-157-157-157</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Main 12-Column Split Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Left Sidebar: Topic Selector + Practical Tips Box -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- Topic Navigation -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-xs">
+<p class="font-label-sm text-label-sm uppercase text-on-surface-variant px-space-sm py-space-xs">Pilih Topik Edukasi</p>
+<button class="topic-btn w-full text-left px-space-md py-space-md rounded-xl bg-primary text-on-primary shadow-sm flex items-center justify-between gap-space-sm transition-all" data-topic="ciri" type="button">
+<div class="flex items-center gap-space-md min-w-0">
+<span class="font-label-sm text-label-sm opacity-75">01</span>
+<span class="font-title-md text-title-md truncate">Ciri-Ciri Pinjol Ilegal</span>
+</div>
+<span class="material-symbols-outlined text-[20px] shrink-0">arrow_forward</span>
+</button>
+<button class="topic-btn w-full text-left px-space-md py-space-md rounded-xl bg-surface-container-low text-on-surface hover:bg-surface-container flex items-center justify-between gap-space-sm transition-all" data-topic="data" type="button">
+<div class="flex items-center gap-space-md min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">02</span>
+<span class="font-title-md text-title-md truncate">Bahaya Penyalahgunaan Data Pribadi</span>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0">chevron_right</span>
+</button>
+<button class="topic-btn w-full text-left px-space-md py-space-md rounded-xl bg-surface-container-low text-on-surface hover:bg-surface-container flex items-center justify-between gap-space-sm transition-all" data-topic="cek" type="button">
+<div class="flex items-center gap-space-md min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">03</span>
+<span class="font-title-md text-title-md truncate">Cara Cek Legalitas Resmi OJK</span>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0">chevron_right</span>
+</button>
+<button class="topic-btn w-full text-left px-space-md py-space-md rounded-xl bg-surface-container-low text-on-surface hover:bg-surface-container flex items-center justify-between gap-space-sm transition-all" data-topic="cicilan" type="button">
+<div class="flex items-center gap-space-md min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface-variant">04</span>
+<span class="font-title-md text-title-md truncate">Tips Mengelola Cicilan Aman</span>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant shrink-0">chevron_right</span>
+</button>
+</div>
+<!-- Kotak Tips Praktis -->
+<div class="bg-tertiary-fixed rounded-xl p-space-lg text-on-tertiary-fixed shadow-sm flex flex-col gap-space-md relative overflow-hidden">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-[24px]" style="font-variation-settings: 'FILL' 1;">tips_and_updates</span>
+<h3 class="font-headline-sm text-headline-sm">Kotak Tips Praktis</h3>
+</div>
+<p class="font-body-md text-body-md opacity-90">Lakukan 4 langkah cepat ini sebelum mengunduh atau mengajukan pinjaman di aplikasi mana pun:</p>
+<ul class="flex flex-col gap-space-sm">
+<li class="flex items-start gap-space-sm bg-surface-container-lowest/70 p-space-sm rounded-lg">
+<span class="material-symbols-outlined text-[18px] text-on-tertiary-fixed-variant shrink-0 mt-0.5">check_circle</span>
+<span class="font-body-sm text-body-sm">Tolak izin akses ke <strong>Kontak, Galeri, &amp; Lokasi</strong> yang tidak relevan.</span>
+</li>
+<li class="flex items-start gap-space-sm bg-surface-container-lowest/70 p-space-sm rounded-lg">
+<span class="material-symbols-outlined text-[18px] text-on-tertiary-fixed-variant shrink-0 mt-0.5">check_circle</span>
+<span class="font-body-sm text-body-sm">Jangan pernah klik tautan penawaran pinjaman via <strong>SMS atau WhatsApp</strong>.</span>
+</li>
+<li class="flex items-start gap-space-sm bg-surface-container-lowest/70 p-space-sm rounded-lg">
+<span class="material-symbols-outlined text-[18px] text-on-tertiary-fixed-variant shrink-0 mt-0.5">check_circle</span>
+<span class="font-body-sm text-body-sm">Pastikan total cicilan bulanan tidak melebihi <strong>30% penghasilan</strong>.</span>
+</li>
+<li class="flex items-start gap-space-sm bg-surface-container-lowest/70 p-space-sm rounded-lg">
+<span class="material-symbols-outlined text-[18px] text-on-tertiary-fixed-variant shrink-0 mt-0.5">check_circle</span>
+<span class="font-body-sm text-body-sm">Verifikasi nomor surat tanda berizin di situs resmi <strong>ojk.go.id</strong>.</span>
+</li>
+</ul>
+</div>
+<!-- Mini Risk Stat Card with Inline SVG -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface-variant">Indeks Kerentanan Penipuan</span>
+<span class="font-label-sm text-label-sm text-error bg-error-container px-space-sm py-space-xs rounded-full">Waspada</span>
+</div>
+<div class="flex items-center gap-space-md">
+<svg class="w-16 h-16 shrink-0 text-error" viewbox="0 0 36 36">
+<path class="text-surface-container-high" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="78, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<div>
+<p class="font-headline-md text-headline-md text-primary tabular-nums">78%</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Korban pinjol ilegal terjerat karena penawaran instan tanpa cek OJK.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Main Area: Dynamic Article + Comparison Infographic -->
+<div class="lg:col-span-8 flex flex-col gap-space-xl">
+<!-- Dynamic Article Container -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg" id="article-container">
+<!-- Populated by JS, default is Topic 01 -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between flex-wrap gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Topik 01 • Identifikasi Awal</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px]">schedule</span> Waktu baca: 3 menit
+            </span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary">Ciri-Ciri Pinjol Ilegal yang Wajib Anda Kenali</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Pinjaman online ilegal beroperasi di luar pengawasan Otoritas Jasa Keuangan (OJK) dan sering menggunakan praktik penagihan yang melanggar hukum. Mengenali pola mereka sejak awal adalah pertahanan terbaik Anda.</p>
+</div>
+<div class="w-full h-56 rounded-xl overflow-hidden relative">
+<img class="w-full h-full object-cover" data-alt="A clean, modern editorial illustration of a smartphone screen showing a digital shield protecting personal financial data from red warning alerts, corporate fintech aesthetic, deep navy blue #001428 and crisp white background, soft studio lighting, high contrast" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC70H5vl3l3b5uxhMsWauKkodf8CEL2ANHcP5zEOhevQdfn-squBzdkXkyDs6tF99hvYHghs5SmgllhB_YDmJ9Neb-SE7gNJYIReeP0zku1f8hz-dwqyhX5fpZLX1AqoEXR1n7zgNfLIPnY-_tqmUmIfS4F7qkrXncCQhKvSi72hZpy1iFNftzAiVS16Smh2_xgj5I1iRnLc0jXpLfOIhwcs2FX0L8VV5LSkWkkj0g"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/70 via-transparent to-transparent flex items-end p-space-lg">
+<span class="font-label-md text-label-md text-on-primary">Waspadai aplikasi yang meminta akses di luar kamera, mikrofon, dan lokasi (Camilan).</span>
+</div>
+</div>
+<!-- Visual Bullet Points -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">sms_failed</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-primary">Penawaran via SMS/WA</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Pinjol legal dilarang melakukan penawaran melalui pesan singkat pribadi tanpa persetujuan konsumen.</p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">percent</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-primary">Bunga &amp; Denda Tidak Transparan</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Bunga harian bisa mencapai 1%–4% per hari dengan potongan biaya admin di awal yang sangat besar.</p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">perm_contact_calendar</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-primary">Akses Seluruh Data Ponsel</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Memaksa pengguna menyetujui akses ke seluruh daftar kontak, foto galeri, hingga riwayat panggilan.</p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined">gavel</span>
+</div>
+<div>
+<h4 class="font-title-md text-title-md text-primary">Penagihan Mengancam</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">Menggunakan intimidasi, kata-kata kasar, dan menyebarkan data pribadi ke seluruh kontak saat telat bayar.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Infografis Perbandingan: Pinjol Legal vs Ilegal -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Infografis Perbandingan</span>
+<h3 class="font-headline-md text-headline-md text-primary">Pinjol Legal (OJK) vs Pinjol Ilegal</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Bandingkan parameter kunci berikut sebelum Anda memutuskan untuk mengajukan pinjaman.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Legal Column -->
+<div class="bg-tertiary-fixed/40 rounded-xl p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-on-tertiary-fixed-variant" style="font-variation-settings: 'FILL' 1;">verified</span>
+<h4 class="font-title-lg text-title-lg text-on-tertiary-fixed">Pinjol Legal (OJK)</h4>
+</div>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-space-sm py-space-xs rounded-full">Aman</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="bg-surface-container-lowest rounded-lg p-space-md">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Batas Bunga Harian</p>
+<p class="font-title-md text-title-md text-on-tertiary-fixed-variant tabular-nums">Maks. 0,3% / hari (Konsumtif)</p>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-md">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Izin Akses Data</p>
+<p class="font-title-md text-title-md text-primary">Hanya Kamera, Mikrofon, Lokasi</p>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-md">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Etika Penagihan</p>
+<p class="font-title-md text-title-md text-primary">Tersertifikasi AFPI &amp; Sopan</p>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-md">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Alamat &amp; Pengaduan</p>
+<p class="font-title-md text-title-md text-primary">Kantor Jelas &amp; Terdaftar OJK</p>
+</div>
+</div>
+</div>
+<!-- Illegal Column -->
+<div class="bg-error-container/50 rounded-xl p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">dangerous</span>
+<h4 class="font-title-lg text-title-lg text-on-error-container">Pinjol Ilegal</h4>
+</div>
+<span class="font-label-sm text-label-sm bg-error text-on-error px-space-sm py-space-xs rounded-full">Berbahaya</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="bg-surface-container-lowest rounded-lg p-space-md">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Batas Bunga Harian</p>
+<p class="font-title-md text-title-md text-error tabular-nums">1% – 4% / hari (Tidak Terbatas)</p>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-md">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Izin Akses Data</p>
+<p class="font-title-md text-title-md text-primary">Seluruh Kontak, Galeri, &amp; File</p>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-md">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Etika Penagihan</p>
+<p class="font-title-md text-title-md text-primary">Intimidasi, Teror, &amp; Sebar Data</p>
+</div>
+<div class="bg-surface-container-lowest rounded-lg p-space-md">
+<p class="font-label-sm text-label-sm text-on-surface-variant">Alamat &amp; Pengaduan</p>
+<p class="font-title-md text-title-md text-primary">Anonim &amp; Sering Ganti Nama</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Action Banner -->
+<div class="bg-primary rounded-xl p-space-xl text-on-primary shadow-md flex flex-col md:flex-row items-center justify-between gap-space-lg">
+<div class="flex flex-col gap-space-xs">
+<h3 class="font-headline-sm text-headline-sm">Ragu dengan Aplikasi Pinjaman yang Anda Temui?</h3>
+<p class="font-body-md text-body-md text-primary-fixed">Gunakan fitur Cek Legalitas Pinjol untuk memverifikasi status izin OJK secara instan sebelum mengajukan.</p>
+</div>
+<a class="bg-secondary text-on-secondary px-space-lg py-space-md rounded-xl font-label-lg text-label-lg whitespace-nowrap shadow-sm hover:bg-secondary-container transition-all flex items-center gap-space-sm" href="#">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+<span>Cek Legalitas Sekarang</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const topics = {
+      ciri: {
+        overline: "Topik 01 • Identifikasi Awal",
+        time: "Waktu baca: 3 menit",
+        title: "Ciri-Ciri Pinjol Ilegal yang Wajib Anda Kenali",
+        desc: "Pinjaman online ilegal beroperasi di luar pengawasan Otoritas Jasa Keuangan (OJK) dan sering menggunakan praktik penagihan yang melanggar hukum. Mengenali pola mereka sejak awal adalah pertahanan terbaik Anda.",
+        caption: "Waspadai aplikasi yang meminta akses di luar kamera, mikrofon, dan lokasi (Camilan).",
+        points: [
+          { icon: "sms_failed", title: "Penawaran via SMS/WA", text: "Pinjol legal dilarang melakukan penawaran melalui pesan singkat pribadi tanpa persetujuan konsumen." },
+          { icon: "percent", title: "Bunga & Denda Tidak Transparan", text: "Bunga harian bisa mencapai 1%–4% per hari dengan potongan biaya admin di awal yang sangat besar." },
+          { icon: "perm_contact_calendar", title: "Akses Seluruh Data Ponsel", text: "Memaksa pengguna menyetujui akses ke seluruh daftar kontak, foto galeri, hingga riwayat panggilan." },
+          { icon: "gavel", title: "Penagihan Mengancam", text: "Menggunakan intimidasi, kata-kata kasar, dan menyebarkan data pribadi ke seluruh kontak saat telat bayar." }
+        ]
+      },
+      data: {
+        overline: "Topik 02 • Keamanan Privasi",
+        time: "Waktu baca: 4 menit",
+        title: "Bahaya Penyalahgunaan Data Pribadi oleh Pinjol Ilegal",
+        desc: "Saat Anda mengizinkan aplikasi ilegal mengakses ponsel, mereka menyalin seluruh buku kontak dan galeri foto ke server eksternal untuk dijadikan alat pemerasan di kemudian hari.",
+        caption: "Lindungi privasi digital Anda: data KTP dan swafoto dapat disalahgunakan untuk kejahatan siber.",
+        points: [
+          { icon: "contacts", title: "Teror ke Seluruh Kontak", text: "Penagih ilegal akan menghubungi atasan, keluarga, dan teman Anda untuk mempermalukan peminjam." },
+          { icon: "badge", title: "Pencurian Identitas (KTP)", text: "Foto KTP dan swafoto Anda berisiko digunakan untuk membuka rekening atau pinjaman fiktif lainnya." },
+          { icon: "photo_library", title: "Penyebaran Foto Pribadi", text: "Foto dari galeri dapat dimanipulasi dan disebarkan sebagai ancaman jika pembayaran terlambat." },
+          { icon: "lock_open", title: "Jual Beli Data Pribadi", text: "Data Anda diperjualbelikan ke sindikat penipuan lain, memicu spam dan upaya phishing bertubi-tubi." }
+        ]
+      },
+      cek: {
+        overline: "Topik 03 • Verifikasi Resmi",
+        time: "Waktu baca: 2 menit",
+        title: "Cara Cek Legalitas Resmi OJK dengan Cepat",
+        desc: "Jangan hanya percaya pada logo OJK yang terpampang di aplikasi atau iklan media sosial. Lakukan verifikasi silang melalui kanal resmi yang disediakan oleh Otoritas Jasa Keuangan.",
+        caption: "Selalu pastikan nama entitas dan aplikasi sama persis dengan daftar resmi di portal OJK.",
+        points: [
+          { icon: "language", title: "Situs Resmi OJK", text: "Kunjungi ojk.go.id/id/kanal/iknb/data-dan-statistik/fintech untuk melihat daftar penyelenggara berizin." },
+          { icon: "support_agent", title: "Kontak OJK 157", text: "Hubungi layanan konsumen OJK di nomor 157 atau email konsumen@ojk.go.id untuk konfirmasi langsung." },
+          { icon: "chat", title: "WhatsApp Resmi OJK", text: "Kirim nama aplikasi pinjol ke WhatsApp resmi OJK di 081-157-157-157 untuk pengecekan otomatis." },
+          { icon: "verified_user", title: "Gunakan PinjolLegal", text: "Manfaatkan menu Cek Legalitas Pinjol di aplikasi ini yang terhubung dengan basis data regulasi terkini." }
+        ]
+      },
+      cicilan: {
+        overline: "Topik 04 • Manajemen Utang",
+        time: "Waktu baca: 4 menit",
+        title: "Tips Mengelola Cicilan Aman Agar Tidak Terjerat Utang",
+        desc: "Pinjaman online legal sekalipun harus digunakan secara bijak. Pengelolaan arus kas yang disiplin akan mencegah Anda dari praktik gali lubang tutup lubang.",
+        caption: "Rasio utang sehat adalah maksimal 30% dari total pendapatan bulanan Anda.",
+        points: [
+          { icon: "calculate", title: "Hitung Kemampuan Bayar", text: "Pastikan total seluruh cicilan bulanan tidak melebihi 30% dari penghasilan bersih Anda." },
+          { icon: "event_available", title: "Catat Tanggal Jatuh Tempo", text: "Aktifkan pengingat 3 hari sebelum jatuh tempo untuk menghindari denda keterlambatan harian." },
+          { icon: "block", title: "Hindari Gali Lubang Tutup Lubang", text: "Jangan pernah mengambil pinjaman baru hanya untuk melunasi cicilan pinjaman sebelumnya." },
+          { icon: "savings", title: "Pinjam Hanya untuk Produktif/Darurat", text: "Gunakan pinjaman untuk kebutuhan mendesak atau modal usaha, bukan untuk gaya hidup konsumtif." }
+        ]
+      }
+    };
+
+    const buttons = document.querySelectorAll('.topic-btn');
+    const container = document.getElementById('article-container');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-topic');
+        const data = topics[key];
+        if (!data) return;
+
+        buttons.forEach(b => {
+          b.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+          b.classList.add('bg-surface-container-low', 'text-on-surface');
+          const icon = b.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = 'chevron_right';
+        });
+
+        btn.classList.remove('bg-surface-container-low', 'text-on-surface');
+        btn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+        const activeIcon = btn.querySelector('.material-symbols-outlined');
+        if (activeIcon) activeIcon.textContent = 'arrow_forward';
+
+        const pointsHtml = data.points.map(p => `
+          <div class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-md">
+            <div class="w-10 h-10 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined">${p.icon}</span>
+            </div>
+            <div>
+              <h4 class="font-title-md text-title-md text-primary">${p.title}</h4>
+              <p class="font-body-sm text-body-sm text-on-surface-variant mt-space-xs">${p.text}</p>
+            </div>
+          </div>
+        `).join('');
+
+        container.innerHTML = `
+          <div class="flex flex-col gap-space-md">
+            <div class="flex items-center justify-between flex-wrap gap-space-sm">
+              <span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">${data.overline}</span>
+              <span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-space-xs">
+                <span class="material-symbols-outlined text-[16px]">schedule</span> ${data.time}
+              </span>
+            </div>
+            <h3 class="font-headline-md text-headline-md text-primary">${data.title}</h3>
+            <p class="font-body-lg text-body-lg text-on-surface-variant">${data.desc}</p>
+          </div>
+          <div class="w-full h-56 rounded-xl overflow-hidden relative bg-primary-container flex items-end p-space-lg">
+            <div class="flex items-center gap-space-md text-on-primary">
+              <span class="material-symbols-outlined text-[36px] text-tertiary-fixed">verified_user</span>
+              <span class="font-title-md text-title-md">${data.caption}</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+            ${pointsHtml}
+          </div>
+        `;
+      });
+    });
+  })();
+</script></main></div></body></html>

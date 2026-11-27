@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>PinjolLegal - Sistem Rekomendasi Pinjaman Online Legal</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"primary":"#001428","inverse-on-surface":"#eff1f3","on-surface-variant":"#43474d","tertiary-container":"#002e1d","secondary":"#1d4ed8","error-container":"#ffdad6","outline-variant":"#c3c6ce","background":"#f7f9fb","secondary-fixed-dim":"#b7c4ff","surface-dim":"#d8dadc","tertiary":"#00170c","on-tertiary-container":"#00a270","tertiary-fixed":"#6ffbbe","on-error-container":"#93000a","on-primary-fixed-variant":"#314863","on-tertiary":"#ffffff","surface-bright":"#f7f9fb","primary-container":"#0f2942","primary-fixed":"#d1e4ff","on-surface":"#191c1e","tertiary-fixed-dim":"#4edea3","on-secondary-fixed":"#001551","outline":"#74777e","surface-container-high":"#e6e8ea","on-secondary-container":"#fffbff","surface-container-low":"#f2f4f6","surface-variant":"#e0e3e5","on-primary-container":"#7991af","surface-container":"#eceef0","primary-fixed-dim":"#b0c9e8","on-background":"#191c1e","on-secondary":"#ffffff","on-primary-fixed":"#011d35","inverse-surface":"#2d3133","surface-container-lowest":"#ffffff","on-error":"#ffffff","surface-container-highest":"#e0e3e5","on-tertiary-fixed-variant":"#005236","secondary-container":"#4069f2","on-tertiary-fixed":"#002113","inverse-primary":"#b0c9e8","secondary-fixed":"#dce1ff","on-primary":"#ffffff","error":"#ba1a1a","on-secondary-fixed-variant":"#0039b5","surface":"#f7f9fb","surface-tint":"#49607c"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-lg":"1.5rem","space-md":"1rem","space-xs":"0.25rem","margin":"2rem","gutter":"1.5rem","space-sm":"0.5rem","space-xl":"2rem"},"fontFamily":{"label-lg":["Inter"],"body-lg":["Inter"],"headline-md":["Plus Jakarta Sans"],"label-sm":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"title-md":["Inter"],"title-lg":["Plus Jakarta Sans"],"body-md":["Inter"],"body-sm":["Inter"],"headline-lg":["Plus Jakarta Sans"],"label-md":["Inter"]},"fontSize":{"label-lg":["14px",{"lineHeight":"20px","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col pt-space-lg pb-space-xl"><div class="px-space-lg mb-space-xl flex items-center gap-space-sm"><span class="material-symbols-outlined text-secondary text-[24px]">verified_user</span><span class="font-headline-sm text-headline-sm text-primary">PinjolLegal</span></div><nav class="flex-1 px-space-md flex flex-col gap-space-xs overflow-y-auto" data-active-classes="bg-primary-container text-on-primary-container font-bold"><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="verifikasi-identitas" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">badge</span>Verifikasi Identitas</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="profil-&amp;-kebutuhan" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">tune</span>Profil &amp; Kebutuhan</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="cek-legalitas-pinjol" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">fact_check</span>Cek Legalitas Pinjol</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="rekomendasi-pinjaman" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">recommend</span>Rekomendasi Pinjaman</a><a aria-current="page" class="flex items-center px-space-md py-space-sm rounded-xl transition-all bg-primary-container text-on-primary-container font-bold" data-path="laporan-&amp;-riwayat" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">history</span>Laporan &amp; Riwayat</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="edukasi-risiko" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">school</span>Edukasi Risiko</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="portal-penyelenggara-&amp;-ojk" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">account_balance</span>Portal Penyelenggara &amp; OJK</a></nav></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-margin flex items-center justify-between"><div class="flex items-center gap-space-md"><img alt="Logo PinjolLegal" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqV0SLRc6jiP0aP6T0VPqy8Mu7loAgWpzI-PTXWmY4Erf3gC4PFrRk-mAeXRbBD4sh9ljD-VnwjnK8Ri4o60qtTIALcRKKGOPxwd_s_wrKeTbWt3SnI-Rezcky2Q-g3KwIWrP8ABxb-VG01g5UOYeAlQvMeZft-l5c-tfLqt5AEyFbLnu05x5t5IVnO9AHojm58wkfCostrdsFhUqrOzVUSdK4uIox2aoOjEl4DfU"/><span class="font-title-md text-title-md text-primary hidden sm:inline">Sistem Rekomendasi Pinjaman Online Legal</span></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">verified</span><span>Terverifikasi OJK</span></div><div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">how_to_reg</span><span>Status: Terverifikasi</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface w-full px-margin"><div class="flex flex-col w-full pb-space-xl">
+<!-- Top Filter & Action Bar -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg mb-space-xl">
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md flex-1">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase" for="periode-awal">Periode Awal</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-xl px-space-md py-space-sm focus:outline-none focus:bg-surface-container-lowest focus:shadow-sm transition-all" id="periode-awal" type="date" value="2025-01-01"/>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase" for="periode-akhir">Periode Akhir</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-xl px-space-md py-space-sm focus:outline-none focus:bg-surface-container-lowest focus:shadow-sm transition-all" id="periode-akhir" type="date" value="2025-03-10"/>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm text-on-surface-variant uppercase" for="filter-jenis">Filter Jenis</label>
+<select class="w-full bg-surface-container-low text-on-surface font-body-md text-body-md rounded-xl px-space-md py-space-sm focus:outline-none focus:bg-surface-container-lowest focus:shadow-sm transition-all" id="filter-jenis">
+<option value="semua">Semua Aktivitas</option>
+<option value="verifikasi">Verifikasi Legalitas</option>
+<option value="rekomendasi">Rekomendasi Pinjaman</option>
+</select>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="flex items-center gap-space-xs bg-primary text-on-primary font-label-lg text-label-lg px-space-md py-space-sm rounded-xl shadow-sm hover:bg-primary-container transition-all" onclick="triggerExport('PDF')" type="button">
+<span class="material-symbols-outlined text-[18px]">picture_as_pdf</span>
+<span>Ekspor PDF</span>
+</button>
+<button class="flex items-center gap-space-xs bg-tertiary text-on-tertiary font-label-lg text-label-lg px-space-md py-space-sm rounded-xl shadow-sm hover:bg-tertiary-container transition-all" onclick="triggerExport('Excel')" type="button">
+<span class="material-symbols-outlined text-[18px]">table_view</span>
+<span>Ekspor Excel</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Summary Metrics + Distribution Chart Bento -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter mb-space-xl">
+<!-- 3 Metric Cards -->
+<div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-gutter">
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-md text-label-md text-on-surface-variant">Total Pemeriksaan</span>
+<span class="w-8 h-8 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">fact_check</span>
+</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-primary tabular-nums">148</div>
+<div class="flex items-center gap-space-xs mt-space-xs font-label-sm text-label-sm text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+18% dari periode lalu</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-md text-label-md text-on-surface-variant">Terverifikasi Legal</span>
+<span class="w-8 h-8 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-on-tertiary-fixed-variant tabular-nums">112</div>
+<div class="flex items-center gap-space-xs mt-space-xs font-label-sm text-label-sm text-on-surface-variant">
+<span>75,7% berizin resmi OJK</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-md">
+<span class="font-label-md text-label-md text-on-surface-variant">Terindikasi Ilegal</span>
+<span class="w-8 h-8 rounded-full bg-error-container text-on-error-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">gpp_bad</span>
+</span>
+</div>
+<div>
+<div class="font-headline-lg text-headline-lg text-error tabular-nums">36</div>
+<div class="flex items-center gap-space-xs mt-space-xs font-label-sm text-label-sm text-error">
+<span>24,3% butuh kewaspadaan</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Donut Distribution Chart -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex items-center justify-between gap-space-lg">
+<div class="flex flex-col justify-between h-full">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase">Distribusi Status</span>
+<h2 class="font-title-lg text-title-lg text-primary mt-space-xs">Legal vs Ilegal</h2>
+</div>
+<div class="flex flex-col gap-space-sm mt-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="w-3 h-3 rounded-full bg-on-tertiary-container"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Legal (OJK): <strong class="tabular-nums">75,7%</strong></span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="w-3 h-3 rounded-full bg-error"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Ilegal / Izin Bermasalah: <strong class="tabular-nums">24,3%</strong></span>
+</div>
+</div>
+</div>
+<div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<circle class="text-error" cx="18" cy="18" fill="transparent" r="15.915" stroke="currentColor" stroke-width="3.8"></circle>
+<circle class="text-on-tertiary-container" cx="18" cy="18" fill="transparent" r="15.915" stroke="currentColor" stroke-dasharray="75.7 24.3" stroke-dashoffset="0" stroke-width="3.8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-title-md text-title-md text-primary tabular-nums">148</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Total</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Tabs & Data Tables Section -->
+<section class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<!-- Tab Navigation -->
+<div class="bg-surface-container-low px-space-lg pt-space-md flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm" role="tablist">
+<button class="px-space-md py-space-sm rounded-t-xl font-label-lg text-label-lg bg-surface-container-lowest text-primary shadow-sm transition-all flex items-center gap-space-xs" id="tab-verifikasi" onclick="switchTab('verifikasi')">
+<span class="material-symbols-outlined text-[18px]">fact_check</span>
+<span>Riwayat Verifikasi Legalitas</span>
+</button>
+<button class="px-space-md py-space-sm rounded-t-xl font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all flex items-center gap-space-xs" id="tab-rekomendasi" onclick="switchTab('rekomendasi')">
+<span class="material-symbols-outlined text-[18px]">recommend</span>
+<span>Riwayat Rekomendasi Pinjaman</span>
+</button>
+</div>
+<div class="pb-space-sm font-label-sm text-label-sm text-on-surface-variant">
+        Diperbarui: 10 Mar 2025, 14:30 WIB
+      </div>
+</div>
+<!-- Table 1: Riwayat Verifikasi Legalitas -->
+<div class="overflow-x-auto" id="panel-verifikasi">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase">
+<th class="py-space-md px-space-lg">No</th>
+<th class="py-space-md px-space-md">ID Riwayat</th>
+<th class="py-space-md px-space-md">Tanggal</th>
+<th class="py-space-md px-space-md">Nama Aplikasi</th>
+<th class="py-space-md px-space-md">Status Legal</th>
+<th class="py-space-md px-space-md">Izin Mencurigakan</th>
+<th class="py-space-md px-space-lg">Peringatan</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-lg tabular-nums text-on-surface-variant">1</td>
+<td class="py-space-md px-space-md font-label-md text-label-md text-primary tabular-nums">VER-2025-0891</td>
+<td class="py-space-md px-space-md tabular-nums">10 Mar 2025</td>
+<td class="py-space-md px-space-md font-title-md text-title-md">KreditPintar</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Legal (OJK)
+              </span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">Tidak Ada</td>
+<td class="py-space-md px-space-lg text-on-surface-variant">Aman digunakan sesuai ketentuan OJK</td>
+</tr>
+<tr class="bg-surface-container-low/40 hover:bg-surface-container-low/80 transition-colors">
+<td class="py-space-md px-space-lg tabular-nums text-on-surface-variant">2</td>
+<td class="py-space-md px-space-md font-label-md text-label-md text-primary tabular-nums">VER-2025-0884</td>
+<td class="py-space-md px-space-md tabular-nums">08 Mar 2025</td>
+<td class="py-space-md px-space-md font-title-md text-title-md">DanaCepat Kilat</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">dangerous</span>
+                Ilegal
+              </span>
+</td>
+<td class="py-space-md px-space-md text-error font-label-md text-label-md">Kontak, Galeri, SMS</td>
+<td class="py-space-md px-space-lg text-error">Tidak terdaftar di OJK; akses data pribadi berlebihan</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-lg tabular-nums text-on-surface-variant">3</td>
+<td class="py-space-md px-space-md font-label-md text-label-md text-primary tabular-nums">VER-2025-0872</td>
+<td class="py-space-md px-space-md tabular-nums">05 Mar 2025</td>
+<td class="py-space-md px-space-md font-title-md text-title-md">AdaKami</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                Legal (OJK)
+              </span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">Tidak Ada</td>
+<td class="py-space-md px-space-lg text-on-surface-variant">Terdaftar &amp; diawasi OJK (KEP-128/D.05/2019)</td>
+</tr>
+<tr class="bg-surface-container-low/40 hover:bg-surface-container-low/80 transition-colors">
+<td class="py-space-md px-space-lg tabular-nums text-on-surface-variant">4</td>
+<td class="py-space-md px-space-md font-label-md text-label-md text-primary tabular-nums">VER-2025-0865</td>
+<td class="py-space-md px-space-md tabular-nums">01 Mar 2025</td>
+<td class="py-space-md px-space-md font-title-md text-title-md">TunaiLangsung Pro</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-space-xs px-space-sm py-space-xs rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]">dangerous</span>
+                Ilegal
+              </span>
+</td>
+<td class="py-space-md px-space-md text-error font-label-md text-label-md">Lokasi Latar, Kontak</td>
+<td class="py-space-md px-space-lg text-error">Indikasi bunga tidak wajar &amp; penagihan agresif</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table 2: Riwayat Rekomendasi Pinjaman -->
+<div class="hidden overflow-x-auto" id="panel-rekomendasi">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase">
+<th class="py-space-md px-space-lg">No</th>
+<th class="py-space-md px-space-md">Tanggal</th>
+<th class="py-space-md px-space-md">Penyelenggara</th>
+<th class="py-space-md px-space-md">Produk</th>
+<th class="py-space-md px-space-md text-center">Peringkat</th>
+<th class="py-space-md px-space-md text-right">Nilai Akhir</th>
+<th class="py-space-md px-space-lg">Alasan Rekomendasi</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md text-on-surface">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-lg tabular-nums text-on-surface-variant">1</td>
+<td class="py-space-md px-space-md tabular-nums">09 Mar 2025</td>
+<td class="py-space-md px-space-md font-title-md text-title-md">PT Kredit Pintar Indonesia</td>
+<td class="py-space-md px-space-md">KreditPintar Reguler</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md tabular-nums">#1</span>
+</td>
+<td class="py-space-md px-space-md text-right font-title-md text-title-md text-on-tertiary-fixed-variant tabular-nums">94,5</td>
+<td class="py-space-md px-space-lg text-on-surface-variant">Bunga kompetitif (0,3%/hari) &amp; tenor sesuai profil risiko</td>
+</tr>
+<tr class="bg-surface-container-low/40 hover:bg-surface-container-low/80 transition-colors">
+<td class="py-space-md px-space-lg tabular-nums text-on-surface-variant">2</td>
+<td class="py-space-md px-space-md tabular-nums">09 Mar 2025</td>
+<td class="py-space-md px-space-md font-title-md text-title-md">PT Pembiayaan Digital Indonesia</td>
+<td class="py-space-md px-space-md">AdaKami Cicilan</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md tabular-nums">#2</span>
+</td>
+<td class="py-space-md px-space-md text-right font-title-md text-title-md text-primary tabular-nums">91,2</td>
+<td class="py-space-md px-space-lg text-on-surface-variant">Limit pinjaman fleksibel dengan transparansi biaya admin</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-lg tabular-nums text-on-surface-variant">3</td>
+<td class="py-space-md px-space-md tabular-nums">03 Mar 2025</td>
+<td class="py-space-md px-space-md font-title-md text-title-md">PT Astra Welab Digital Arta</td>
+<td class="py-space-md px-space-md">Maucash Paylater</td>
+<td class="py-space-md px-space-md text-center">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md tabular-nums">#3</span>
+</td>
+<td class="py-space-md px-space-md text-right font-title-md text-title-md text-primary tabular-nums">88,7</td>
+<td class="py-space-md px-space-lg text-on-surface-variant">Proses verifikasi cepat &amp; rekam jejak kepatuhan OJK tinggi</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Toast Feedback -->
+<div class="fixed bottom-6 right-6 bg-primary text-on-primary px-space-lg py-space-md rounded-xl shadow-xl hidden items-center gap-space-sm z-50" id="export-toast">
+<span class="material-symbols-outlined text-tertiary-fixed">check_circle</span>
+<span class="font-label-lg text-label-lg" id="export-toast-text">Menyiapkan laporan...</span>
+</div>
+</div>
+<script>
+  function switchTab(tab) {
+    const tabVer = document.getElementById('tab-verifikasi');
+    const tabRek = document.getElementById('tab-rekomendasi');
+    const panelVer = document.getElementById('panel-verifikasi');
+    const panelRek = document.getElementById('panel-rekomendasi');
+
+    if (tab === 'verifikasi') {
+      tabVer.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      tabVer.classList.remove('text-on-surface-variant');
+      tabRek.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      tabRek.classList.add('text-on-surface-variant');
+      panelVer.classList.remove('hidden');
+      panelRek.classList.add('hidden');
+    } else {
+      tabRek.classList.add('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      tabRek.classList.remove('text-on-surface-variant');
+      tabVer.classList.remove('bg-surface-container-lowest', 'text-primary', 'shadow-sm');
+      tabVer.classList.add('text-on-surface-variant');
+      panelRek.classList.remove('hidden');
+      panelVer.classList.add('hidden');
+    }
+  }
+
+  function triggerExport(format) {
+    const toast = document.getElementById('export-toast');
+    const text = document.getElementById('export-toast-text');
+    text.textContent = 'Laporan ' + format + ' berhasil disiapkan untuk diunduh.';
+    toast.classList.remove('hidden');
+    toast.classList.add('flex');
+    setTimeout(() => {
+      toast.classList.add('hidden');
+      toast.classList.remove('flex');
+    }, 3000);
+  }
+</script></main></div></body></html>

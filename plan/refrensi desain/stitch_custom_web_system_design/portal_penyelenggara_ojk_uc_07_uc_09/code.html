@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>PinjolLegal - Sistem Rekomendasi Pinjaman Online Legal</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"primary":"#001428","inverse-on-surface":"#eff1f3","on-surface-variant":"#43474d","tertiary-container":"#002e1d","secondary":"#1d4ed8","error-container":"#ffdad6","outline-variant":"#c3c6ce","background":"#f7f9fb","secondary-fixed-dim":"#b7c4ff","surface-dim":"#d8dadc","tertiary":"#00170c","on-tertiary-container":"#00a270","tertiary-fixed":"#6ffbbe","on-error-container":"#93000a","on-primary-fixed-variant":"#314863","on-tertiary":"#ffffff","surface-bright":"#f7f9fb","primary-container":"#0f2942","primary-fixed":"#d1e4ff","on-surface":"#191c1e","tertiary-fixed-dim":"#4edea3","on-secondary-fixed":"#001551","outline":"#74777e","surface-container-high":"#e6e8ea","on-secondary-container":"#fffbff","surface-container-low":"#f2f4f6","surface-variant":"#e0e3e5","on-primary-container":"#7991af","surface-container":"#eceef0","primary-fixed-dim":"#b0c9e8","on-background":"#191c1e","on-secondary":"#ffffff","on-primary-fixed":"#011d35","inverse-surface":"#2d3133","surface-container-lowest":"#ffffff","on-error":"#ffffff","surface-container-highest":"#e0e3e5","on-tertiary-fixed-variant":"#005236","secondary-container":"#4069f2","on-tertiary-fixed":"#002113","inverse-primary":"#b0c9e8","secondary-fixed":"#dce1ff","on-primary":"#ffffff","error":"#ba1a1a","on-secondary-fixed-variant":"#0039b5","surface":"#f7f9fb","surface-tint":"#49607c"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-lg":"1.5rem","space-md":"1rem","space-xs":"0.25rem","margin":"2rem","gutter":"1.5rem","space-sm":"0.5rem","space-xl":"2rem"},"fontFamily":{"label-lg":["Inter"],"body-lg":["Inter"],"headline-md":["Plus Jakarta Sans"],"label-sm":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"title-md":["Inter"],"title-lg":["Plus Jakarta Sans"],"body-md":["Inter"],"body-sm":["Inter"],"headline-lg":["Plus Jakarta Sans"],"label-md":["Inter"]},"fontSize":{"label-lg":["14px",{"lineHeight":"20px","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col pt-space-lg pb-space-xl"><div class="px-space-lg mb-space-xl flex items-center gap-space-sm"><span class="material-symbols-outlined text-secondary text-[24px]">verified_user</span><span class="font-headline-sm text-headline-sm text-primary">PinjolLegal</span></div><nav class="flex-1 px-space-md flex flex-col gap-space-xs overflow-y-auto" data-active-classes="bg-primary-container text-on-primary-container font-bold"><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="verifikasi-identitas" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">badge</span>Verifikasi Identitas</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="profil-&amp;-kebutuhan" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">tune</span>Profil &amp; Kebutuhan</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="cek-legalitas-pinjol" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">fact_check</span>Cek Legalitas Pinjol</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="rekomendasi-pinjaman" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">recommend</span>Rekomendasi Pinjaman</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="laporan-&amp;-riwayat" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">history</span>Laporan &amp; Riwayat</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="edukasi-risiko" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">school</span>Edukasi Risiko</a><a aria-current="page" class="flex items-center px-space-md py-space-sm rounded-xl transition-all bg-primary-container text-on-primary-container font-bold" data-path="portal-penyelenggara-&amp;-ojk" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">account_balance</span>Portal Penyelenggara &amp; OJK</a></nav></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-margin flex items-center justify-between"><div class="flex items-center gap-space-md"><img alt="Logo PinjolLegal" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqV0SLRc6jiP0aP6T0VPqy8Mu7loAgWpzI-PTXWmY4Erf3gC4PFrRk-mAeXRbBD4sh9ljD-VnwjnK8Ri4o60qtTIALcRKKGOPxwd_s_wrKeTbWt3SnI-Rezcky2Q-g3KwIWrP8ABxb-VG01g5UOYeAlQvMeZft-l5c-tfLqt5AEyFbLnu05x5t5IVnO9AHojm58wkfCostrdsFhUqrOzVUSdK4uIox2aoOjEl4DfU"/><span class="font-title-md text-title-md text-primary hidden sm:inline">Sistem Rekomendasi Pinjaman Online Legal</span></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">verified</span><span>Terverifikasi OJK</span></div><div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">how_to_reg</span><span>Status: Terverifikasi</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface w-full px-margin"><div class="flex flex-col w-full gap-space-lg pb-space-xl">
+<!-- Top Editorial & RegTech Overview Strip -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-stretch">
+<!-- Left: Portal Identity & Quick Compliance Summary (8 cols) -->
+<div class="lg:col-span-8 bg-primary text-on-primary rounded-xl p-space-xl shadow-md relative overflow-hidden flex flex-col justify-between">
+<div class="absolute -right-12 -top-12 w-56 h-56 rounded-full bg-secondary/20 blur-2xl pointer-events-none"></div>
+<div class="absolute right-8 bottom-4 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[120px]">account_balance</span>
+</div>
+<div class="flex flex-wrap items-center justify-between gap-space-md relative z-10">
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-space-xs rounded-lg bg-primary-container text-primary-fixed font-label-sm text-label-sm tracking-wider uppercase">01 / PORTAL REGULASI OJK</span>
+<span class="text-primary-fixed-dim font-label-sm text-label-sm">UC-07 • UC-08 • UC-09</span>
+</div>
+<div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-tertiary-container text-tertiary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span>Sinkronisasi POJK No. 10/POJK.05/2022</span>
+</div>
+</div>
+<div class="mt-space-lg relative z-10">
+<h2 class="font-headline-lg text-headline-lg text-on-primary">Portal Penyelenggara &amp; OJK</h2>
+<p class="font-body-md text-body-md text-primary-fixed-dim mt-space-xs max-w-2xl">
+          Pusat pengelolaan data penyelenggara fintech lending berizin, registrasi produk pinjaman legal, serta kalibrasi bobot kriteria penilaian sesuai ketentuan Otoritas Jasa Keuangan.
+        </p>
+</div>
+<!-- Mini KPI Strip inside Hero Card -->
+<div class="grid grid-cols-3 gap-space-md mt-space-xl pt-space-md relative z-10 bg-primary-container/60 rounded-xl p-space-md">
+<div>
+<span class="font-label-sm text-label-sm text-primary-fixed-dim block">Penyelenggara Aktif</span>
+<span class="font-headline-md text-headline-md text-on-primary tabular-nums" id="kpi-aktif">98</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-primary-fixed-dim block">Izin Dicabut (UC-09)</span>
+<span class="font-headline-md text-headline-md text-error-container tabular-nums" id="kpi-dicabut">4</span>
+</div>
+<div>
+<span class="font-label-sm text-label-sm text-primary-fixed-dim block">Produk Terdaftar</span>
+<span class="font-headline-md text-headline-md text-tertiary-fixed tabular-nums" id="kpi-produk">142</span>
+</div>
+</div>
+</div>
+<!-- Right: Visual Status Distribution Card (4 cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Distribusi Legalitas</span>
+<h3 class="font-title-lg text-title-lg text-primary mt-space-xs">Status Penyelenggara</h3>
+</div>
+<span class="material-symbols-outlined text-secondary text-[24px]">donut_large</span>
+</div>
+<div class="flex items-center gap-space-lg my-space-md">
+<!-- Inline SVG Donut Chart (< 2KB) -->
+<div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90" viewbox="0 0 36 36">
+<circle class="stroke-surface-container-high" cx="18" cy="18" fill="none" r="15.9155" stroke-width="3.5"></circle>
+<circle class="stroke-on-tertiary-container" cx="18" cy="18" fill="none" r="15.9155" stroke-dasharray="88, 100" stroke-linecap="round" stroke-width="3.5"></circle>
+<circle class="stroke-error" cx="18" cy="18" fill="none" r="15.9155" stroke-dasharray="12, 100" stroke-dashoffset="-88" stroke-linecap="round" stroke-width="3.5"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-title-md text-title-md text-primary tabular-nums">96%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Legal</span>
+</div>
+</div>
+<div class="flex flex-col gap-space-sm w-full min-w-0">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-on-tertiary-container"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Berizin OJK</span>
+</div>
+<span class="font-label-md text-label-md text-primary tabular-nums">98</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Izin Dicabut</span>
+</div>
+<span class="font-label-md text-label-md text-error tabular-nums">4</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="font-body-sm text-body-sm text-on-surface">Audit Berkala</span>
+</div>
+<span class="font-label-md text-label-md text-secondary tabular-nums">12</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-sm flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[18px]">info</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Pembaruan terakhir: Hari ini, 09:45 WIB</span>
+</div>
+</div>
+</div>
+<!-- Structured Tab Navigation -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-wrap items-center gap-space-sm">
+<button class="tab-btn flex items-center gap-space-sm px-space-lg py-space-sm rounded-lg font-label-lg text-label-lg bg-primary text-on-primary transition-all" data-tab="tab-penyelenggara" type="button">
+<span class="material-symbols-outlined text-[20px]">domain_verification</span>
+<span>1. Data Penyelenggara</span>
+</button>
+<button class="tab-btn flex items-center gap-space-sm px-space-lg py-space-sm rounded-lg font-label-lg text-label-lg bg-transparent text-on-surface-variant hover:bg-surface-container-high transition-all" data-tab="tab-produk" type="button">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>2. Produk Pinjaman</span>
+</button>
+<button class="tab-btn flex items-center gap-space-sm px-space-lg py-space-sm rounded-lg font-label-lg text-label-lg bg-transparent text-on-surface-variant hover:bg-surface-container-high transition-all" data-tab="tab-kriteria" type="button">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<span>3. Kriteria &amp; Bobot OJK</span>
+</button>
+</div>
+<!-- TAB 1: DATA PENYELENGGARA (UC-07 & UC-09) -->
+<section class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start" id="tab-penyelenggara">
+<!-- Form Entri Penyelenggara (4 cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-lg">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">UC-07 • Registrasi</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Entri Penyelenggara</h3>
+</div>
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">add_business</span>
+</div>
+</div>
+<form class="flex flex-col gap-space-md" id="form-penyelenggara">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-space-xs" for="input-id-penyelenggara">ID Penyelenggara</label>
+<input class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" id="input-id-penyelenggara" placeholder="Contoh: PJL-2025-099" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-space-xs" for="input-nama-penyelenggara">Nama Penyelenggara</label>
+<input class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" id="input-nama-penyelenggara" placeholder="PT Contoh Fintech Nusantara" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-space-xs" for="input-izin-ojk">Nomor Izin OJK</label>
+<input class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" id="input-izin-ojk" placeholder="KEP-XX/D.05/2025" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-space-xs" for="input-status-legal">Status Legal</label>
+<select class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" id="input-status-legal">
+<option value="Berizin OJK">Berizin OJK</option>
+<option value="Dalam Pengawasan">Dalam Pengawasan</option>
+<option value="Izin Dicabut">Izin Dicabut</option>
+</select>
+</div>
+<button class="mt-space-sm w-full py-space-sm px-space-md rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg hover:bg-on-secondary-fixed-variant transition-all flex items-center justify-center gap-space-xs shadow-sm" type="submit">
+<span class="material-symbols-outlined text-[18px]">save</span>
+<span>Simpan Penyelenggara</span>
+</button>
+</form>
+</div>
+<!-- Tabel Daftar Penyelenggara (8 cols) -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-md mb-space-lg">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">UC-09 • Pengawasan</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Daftar Penyelenggara Terdaftar</h3>
+</div>
+<div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">gavel</span>
+<span>Klik Nonaktifkan untuk pencabutan izin OJK</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase">
+<th class="py-space-sm px-space-md rounded-l-lg">ID</th>
+<th class="py-space-sm px-space-md">Nama Penyelenggara</th>
+<th class="py-space-sm px-space-md">Nomor Izin OJK</th>
+<th class="py-space-sm px-space-md">Status Legal</th>
+<th class="py-space-sm px-space-md rounded-r-lg text-right">Aksi (UC-09)</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md" id="tbody-penyelenggara">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md font-label-md text-label-md text-primary tabular-nums">PJL-001</td>
+<td class="py-space-md px-space-md font-title-md text-title-md text-on-surface">PT Kredit Pintar Indonesia</td>
+<td class="py-space-md px-space-md text-on-surface-variant tabular-nums">KEP-83/D.05/2019</td>
+<td class="py-space-md px-space-md status-cell">
+<span class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                  Berizin OJK
+                </span>
+</td>
+<td class="py-space-md px-space-md text-right action-cell">
+<button class="px-space-md py-space-xs rounded-lg bg-error-container text-on-error-container font-label-sm text-label-sm hover:bg-error hover:text-on-error transition-all inline-flex items-center gap-space-xs" onclick="nonaktifkanPenyelenggara(this)" type="button">
+<span class="material-symbols-outlined text-[16px]">block</span>
+<span>Nonaktifkan (Izin Dicabut)</span>
+</button>
+</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md font-label-md text-label-md text-primary tabular-nums">PJL-002</td>
+<td class="py-space-md px-space-md font-title-md text-title-md text-on-surface">PT Akseleran Keuangan Inklusif</td>
+<td class="py-space-md px-space-md text-on-surface-variant tabular-nums">KEP-122/D.05/2019</td>
+<td class="py-space-md px-space-md status-cell">
+<span class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                  Berizin OJK
+                </span>
+</td>
+<td class="py-space-md px-space-md text-right action-cell">
+<button class="px-space-md py-space-xs rounded-lg bg-error-container text-on-error-container font-label-sm text-label-sm hover:bg-error hover:text-on-error transition-all inline-flex items-center gap-space-xs" onclick="nonaktifkanPenyelenggara(this)" type="button">
+<span class="material-symbols-outlined text-[16px]">block</span>
+<span>Nonaktifkan (Izin Dicabut)</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md font-label-md text-label-md text-primary tabular-nums">PJL-003</td>
+<td class="py-space-md px-space-md font-title-md text-title-md text-on-surface">PT Dana Cepat Sejahtera</td>
+<td class="py-space-md px-space-md text-on-surface-variant tabular-nums">KEP-45/D.05/2020</td>
+<td class="py-space-md px-space-md status-cell">
+<span class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">cancel</span>
+                  Izin Dicabut
+                </span>
+</td>
+<td class="py-space-md px-space-md text-right action-cell">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Telah Dinonaktifkan</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- TAB 2: PRODUK PINJAMAN (UC-08) -->
+<section class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start" id="tab-produk">
+<!-- Form Entri Produk Pinjaman (4 cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-lg">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">UC-08 • Katalog Legal</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Entri Produk Pinjaman</h3>
+</div>
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">add_card</span>
+</div>
+</div>
+<form class="flex flex-col gap-space-md" id="form-produk">
+<div class="grid grid-cols-2 gap-space-sm">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-space-xs" for="input-id-produk">ID Produk</label>
+<input class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" id="input-id-produk" placeholder="PRD-104" required="" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-space-xs" for="input-produk-penyelenggara">Penyelenggara</label>
+<select class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" id="input-produk-penyelenggara">
+<option value="PT Kredit Pintar Indonesia">Kredit Pintar</option>
+<option value="PT Akseleran Keuangan Inklusif">Akseleran</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-space-xs" for="input-nama-produk">Nama Produk</label>
+<input class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" id="input-nama-produk" placeholder="Pinjaman Mikro Produktif" required="" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-space-xs" for="input-bunga">Bunga (% / hari)</label>
+<input class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md tabular-nums focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" id="input-bunga" placeholder="0.30" required="" step="0.01" type="number"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-space-xs" for="input-biaya">Biaya Admin (Rp)</label>
+<input class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md tabular-nums focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" id="input-biaya" placeholder="50000" required="" type="number"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-space-xs" for="input-tenor">Tenor Maksimal (Bulan)</label>
+<input class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md tabular-nums focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" id="input-tenor" placeholder="12" required="" type="number"/>
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-space-xs" for="input-plafon">Plafon Maksimal (Rp)</label>
+<input class="w-full px-space-md py-space-sm rounded-lg bg-surface-container-low text-on-surface font-body-md text-body-md tabular-nums focus:outline-none focus:bg-surface-container-lowest focus:shadow-md transition-all" id="input-plafon" placeholder="20000000" required="" type="number"/>
+</div>
+</div>
+<button class="mt-space-sm w-full py-space-sm px-space-md rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg hover:bg-on-secondary-fixed-variant transition-all flex items-center justify-center gap-space-xs shadow-sm" type="submit">
+<span class="material-symbols-outlined text-[18px]">publish</span>
+<span>Daftarkan Produk</span>
+</button>
+</form>
+</div>
+<!-- Tabel Daftar Produk Pinjaman (8 cols) -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-md mb-space-lg">
+<div>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Katalog Produk Legal</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Daftar Produk Pinjaman Terverifikasi</h3>
+</div>
+<span class="px-space-md py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">Batas Bunga OJK: Maks 0.3% / hari</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase">
+<th class="py-space-sm px-space-md rounded-l-lg">ID</th>
+<th class="py-space-sm px-space-md">Produk &amp; Penyelenggara</th>
+<th class="py-space-sm px-space-md text-right">Bunga</th>
+<th class="py-space-sm px-space-md text-right">Biaya (Rp)</th>
+<th class="py-space-sm px-space-md text-right">Tenor Maks</th>
+<th class="py-space-sm px-space-md rounded-r-lg text-right">Plafon (Rp)</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md" id="tbody-produk">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md font-label-md text-label-md text-primary tabular-nums">PRD-101</td>
+<td class="py-space-md px-space-md">
+<div class="font-title-md text-title-md text-on-surface">Pinjaman Tunai Reguler</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">PT Kredit Pintar Indonesia</div>
+</td>
+<td class="py-space-md px-space-md text-right tabular-nums text-on-tertiary-container font-label-md text-label-md">0.25%</td>
+<td class="py-space-md px-space-md text-right tabular-nums">Rp 35.000</td>
+<td class="py-space-md px-space-md text-right tabular-nums">12 Bulan</td>
+<td class="py-space-md px-space-md text-right tabular-nums font-label-md text-label-md text-primary">Rp 20.000.000</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md font-label-md text-label-md text-primary tabular-nums">PRD-102</td>
+<td class="py-space-md px-space-md">
+<div class="font-title-md text-title-md text-on-surface">Modal Usaha UMKM</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">PT Akseleran Keuangan Inklusif</div>
+</td>
+<td class="py-space-md px-space-md text-right tabular-nums text-on-tertiary-container font-label-md text-label-md">0.18%</td>
+<td class="py-space-md px-space-md text-right tabular-nums">Rp 75.000</td>
+<td class="py-space-md px-space-md text-right tabular-nums">24 Bulan</td>
+<td class="py-space-md px-space-md text-right tabular-nums font-label-md text-label-md text-primary">Rp 50.000.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+<!-- TAB 3: KRITERIA & BOBOT OJK -->
+<section class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start" id="tab-kriteria">
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-md mb-space-lg">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Parameter Sistem Rekomendasi</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Kriteria &amp; Bobot Penilaian OJK</h3>
+</div>
+<div class="px-space-md py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md tabular-nums" id="total-bobot-badge">
+          Total Bobot: 100%
+        </div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase">
+<th class="py-space-sm px-space-md rounded-l-lg">Kriteria Penilaian</th>
+<th class="py-space-sm px-space-md">Sifat Atribut</th>
+<th class="py-space-sm px-space-md">Ketentuan OJK</th>
+<th class="py-space-sm px-space-md rounded-r-lg text-right">Bobot (%)</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md">
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md font-title-md text-title-md text-on-surface">Bunga Pinjaman</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-space-xs rounded-lg bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">Cost (Lebih rendah lebih baik)</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">Maksimal 0.3% per hari (SEOJK 19/2023)</td>
+<td class="py-space-md px-space-md text-right">
+<input class="bobot-input w-20 text-right px-space-sm py-space-xs rounded-lg bg-surface-container-low text-primary font-label-lg text-label-lg tabular-nums focus:outline-none focus:bg-surface-container-lowest focus:shadow-md" max="100" min="0" oninput="hitungTotalBobot()" type="number" value="35"/>
+</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md font-title-md text-title-md text-on-surface">Biaya Administrasi</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-space-xs rounded-lg bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm">Cost (Lebih rendah lebih baik)</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">Transparan di muka, tanpa biaya tersembunyi</td>
+<td class="py-space-md px-space-md text-right">
+<input class="bobot-input w-20 text-right px-space-sm py-space-xs rounded-lg bg-surface-container-low text-primary font-label-lg text-label-lg tabular-nums focus:outline-none focus:bg-surface-container-lowest focus:shadow-md" max="100" min="0" oninput="hitungTotalBobot()" type="number" value="25"/>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md font-title-md text-title-md text-on-surface">Tenor Maksimal</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-space-xs rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">Benefit (Lebih fleksibel lebih baik)</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">Minimal 30 hari hingga 24 bulan</td>
+<td class="py-space-md px-space-md text-right">
+<input class="bobot-input w-20 text-right px-space-sm py-space-xs rounded-lg bg-surface-container-low text-primary font-label-lg text-label-lg tabular-nums focus:outline-none focus:bg-surface-container-lowest focus:shadow-md" max="100" min="0" oninput="hitungTotalBobot()" type="number" value="20"/>
+</td>
+</tr>
+<tr class="bg-surface-container-low/30 hover:bg-surface-container-low/60 transition-colors">
+<td class="py-space-md px-space-md font-title-md text-title-md text-on-surface">Plafon Pinjaman</td>
+<td class="py-space-md px-space-md">
+<span class="px-space-sm py-space-xs rounded-lg bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm">Benefit (Sesuai kemampuan bayar)</span>
+</td>
+<td class="py-space-md px-space-md text-on-surface-variant">Maksimal rasio cicilan 30% penghasilan</td>
+<td class="py-space-md px-space-md text-right">
+<input class="bobot-input w-20 text-right px-space-sm py-space-xs rounded-lg bg-surface-container-low text-primary font-label-lg text-label-lg tabular-nums focus:outline-none focus:bg-surface-container-lowest focus:shadow-md" max="100" min="0" oninput="hitungTotalBobot()" type="number" value="20"/>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-space-lg flex flex-wrap items-center justify-between gap-space-md">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Pastikan total bobot berjumlah tepat 100% sebelum menyimpan pembaruan.</span>
+<button class="px-space-lg py-space-sm rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg hover:bg-on-secondary-fixed-variant transition-all inline-flex items-center gap-space-xs shadow-sm" id="btn-simpan-bobot" onclick="simpanBobotOJK()" type="button">
+<span class="material-symbols-outlined text-[18px]">save_as</span>
+<span>Simpan Pembaruan Bobot OJK</span>
+</button>
+</div>
+</div>
+<!-- Right Info Card (4 cols) -->
+<div class="lg:col-span-4 bg-primary-container text-on-primary rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-tertiary-fixed text-[24px]">policy</span>
+<h4 class="font-title-lg text-title-lg text-on-primary">Kepatuhan Regulasi</h4>
+</div>
+<p class="font-body-md text-body-md text-primary-fixed-dim">
+        Setiap perubahan bobot kriteria akan langsung memengaruhi algoritma pemeringkatan rekomendasi pinjaman bagi seluruh pengguna aktif.
+      </p>
+<div class="bg-primary/50 rounded-lg p-space-md flex flex-col gap-space-xs">
+<span class="font-label-sm text-label-sm text-tertiary-fixed uppercase">Dasar Hukum Aktif</span>
+<span class="font-body-sm text-body-sm text-on-primary">SEOJK No. 19/SEOJK.06/2023 tentang Penyelenggaraan Layanan Pendanaan Bersama Berbasis Teknologi Informasi.</span>
+</div>
+</div>
+</section>
+<!-- Toast Notification -->
+<div class="fixed bottom-6 right-6 z-50 hidden items-center gap-space-sm px-space-lg py-space-md rounded-xl bg-primary text-on-primary shadow-xl transition-all" id="toast-portal">
+<span class="material-symbols-outlined text-tertiary-fixed text-[20px]">check_circle</span>
+<span class="font-label-lg text-label-lg" id="toast-message">Perubahan berhasil disimpan.</span>
+</div>
+</div>
+<script>
+  // Tab Switching Logic
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabPanels = document.querySelectorAll('.tab-panel');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = btn.getAttribute('data-tab');
+
+      tabBtns.forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary');
+        b.classList.add('bg-transparent', 'text-on-surface-variant');
+      });
+      btn.classList.remove('bg-transparent', 'text-on-surface-variant');
+      btn.classList.add('bg-primary', 'text-on-primary');
+
+      tabPanels.forEach(panel => {
+        if (panel.id === target) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast-portal');
+    const toastMsg = document.getElementById('toast-message');
+    toastMsg.textContent = msg;
+    toast.classList.remove('hidden');
+    toast.classList.add('flex');
+    setTimeout(() => {
+      toast.classList.add('hidden');
+      toast.classList.remove('flex');
+    }, 3000);
+  }
+
+  // UC-09: Nonaktifkan Penyelenggara (Izin Dicabut)
+  function nonaktifkanPenyelenggara(btn) {
+    const row = btn.closest('tr');
+    const statusCell = row.querySelector('.status-cell');
+    const actionCell = row.querySelector('.action-cell');
+
+    statusCell.innerHTML = `
+      <span class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm">
+        <span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">cancel</span>
+        Izin Dicabut
+      </span>
+    `;
+    actionCell.innerHTML = `<span class="font-label-sm text-label-sm text-on-surface-variant">Telah Dinonaktifkan</span>`;
+
+    const kpiAktif = document.getElementById('kpi-aktif');
+    const kpiDicabut = document.getElementById('kpi-dicabut');
+    kpiAktif.textContent = Math.max(0, parseInt(kpiAktif.textContent) - 1);
+    kpiDicabut.textContent = parseInt(kpiDicabut.textContent) + 1;
+
+    showToast('Status penyelenggara diperbarui menjadi Izin Dicabut (UC-09).');
+  }
+
+  // UC-07: Tambah Penyelenggara
+  document.getElementById('form-penyelenggara').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const id = document.getElementById('input-id-penyelenggara').value;
+    const nama = document.getElementById('input-nama-penyelenggara').value;
+    const izin = document.getElementById('input-izin-ojk').value;
+    const status = document.getElementById('input-status-legal').value;
+
+    const isDicabut = status === 'Izin Dicabut';
+    const badgeHtml = isDicabut
+      ? `<span class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">cancel</span>${status}</span>`
+      : `<span class="inline-flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm"><span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>${status}</span>`;
+
+    const actionHtml = isDicabut
+      ? `<span class="font-label-sm text-label-sm text-on-surface-variant">Telah Dinonaktifkan</span>`
+      : `<button type="button" onclick="nonaktifkanPenyelenggara(this)" class="px-space-md py-space-xs rounded-lg bg-error-container text-on-error-container font-label-sm text-label-sm hover:bg-error hover:text-on-error transition-all inline-flex items-center gap-space-xs"><span class="material-symbols-outlined text-[16px]">block</span><span>Nonaktifkan (Izin Dicabut)</span></button>`;
+
+    const tr = document.createElement('tr');
+    tr.className = 'hover:bg-surface-container-low/60 transition-colors';
+    tr.innerHTML = `
+      <td class="py-space-md px-space-md font-label-md text-label-md text-primary tabular-nums">${id}</td>
+      <td class="py-space-md px-space-md font-title-md text-title-md text-on-surface">${nama}</td>
+      <td class="py-space-md px-space-md text-on-surface-variant tabular-nums">${izin}</td>
+      <td class="py-space-md px-space-md status-cell">${badgeHtml}</td>
+      <td class="py-space-md px-space-md text-right action-cell">${actionHtml}</td>
+    `;
+    document.getElementById('tbody-penyelenggara').prepend(tr);
+    this.reset();
+    showToast('Data penyelenggara baru berhasil ditambahkan.');
+  });
+
+  // UC-08: Tambah Produk Pinjaman
+  document.getElementById('form-produk').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const id = document.getElementById('input-id-produk').value;
+    const penyelenggara = document.getElementById('input-produk-penyelenggara').value;
+    const nama = document.getElementById('input-nama-produk').value;
+    const bunga = document.getElementById('input-bunga').value;
+    const biaya = parseInt(document.getElementById('input-biaya').value).toLocaleString('id-ID');
+    const tenor = document.getElementById('input-tenor').value;
+    const plafon = parseInt(document.getElementById('input-plafon').value).toLocaleString('id-ID');
+
+    const tr = document.createElement('tr');
+    tr.className = 'hover:bg-surface-container-low/60 transition-colors';
+    tr.innerHTML = `
+      <td class="py-space-md px-space-md font-label-md text-label-md text-primary tabular-nums">${id}</td>
+      <td class="py-space-md px-space-md">
+        <div class="font-title-md text-title-md text-on-surface">${nama}</div>
+        <div class="font-body-sm text-body-sm text-on-surface-variant">${penyelenggara}</div>
+      </td>
+      <td class="py-space-md px-space-md text-right tabular-nums text-on-tertiary-container font-label-md text-label-md">${bunga}%</td>
+      <td class="py-space-md px-space-md text-right tabular-nums">Rp ${biaya}</td>
+      <td class="py-space-md px-space-md text-right tabular-nums">${tenor} Bulan</td>
+      <td class="py-space-md px-space-md text-right tabular-nums font-label-md text-label-md text-primary">Rp ${plafon}</td>
+    `;
+    document.getElementById('tbody-produk').prepend(tr);
+
+    const kpiProduk = document.getElementById('kpi-produk');
+    kpiProduk.textContent = parseInt(kpiProduk.textContent) + 1;
+
+    this.reset();
+    showToast('Produk pinjaman legal berhasil didaftarkan (UC-08).');
+  });
+
+  // Hitung & Simpan Bobot OJK
+  function hitungTotalBobot() {
+    const inputs = document.querySelectorAll('.bobot-input');
+    let total = 0;
+    inputs.forEach(inp => total += parseInt(inp.value || 0));
+    const badge = document.getElementById('total-bobot-badge');
+    const btn = document.getElementById('btn-simpan-bobot');
+    badge.textContent = `Total Bobot: ${total}%`;
+
+    if (total === 100) {
+      badge.className = 'px-space-md py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-md text-label-md tabular-nums';
+      btn.disabled = false;
+      btn.classList.remove('opacity-50', 'cursor-not-allowed');
+    } else {
+      badge.className = 'px-space-md py-space-xs rounded-full bg-error-container text-on-error-container font-label-md text-label-md tabular-nums';
+      btn.disabled = true;
+      btn.classList.add('opacity-50', 'cursor-not-allowed');
+    }
+  }
+
+  function simpanBobotOJK() {
+    showToast('Bobot kriteria penilaian OJK berhasil diperbarui.');
+  }
+</script></main></div></body></html>

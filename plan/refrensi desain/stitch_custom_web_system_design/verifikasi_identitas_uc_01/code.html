@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><title>PinjolLegal - Sistem Rekomendasi Pinjaman Online Legal</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"primary":"#001428","inverse-on-surface":"#eff1f3","on-surface-variant":"#43474d","tertiary-container":"#002e1d","secondary":"#1d4ed8","error-container":"#ffdad6","outline-variant":"#c3c6ce","background":"#f7f9fb","secondary-fixed-dim":"#b7c4ff","surface-dim":"#d8dadc","tertiary":"#00170c","on-tertiary-container":"#00a270","tertiary-fixed":"#6ffbbe","on-error-container":"#93000a","on-primary-fixed-variant":"#314863","on-tertiary":"#ffffff","surface-bright":"#f7f9fb","primary-container":"#0f2942","primary-fixed":"#d1e4ff","on-surface":"#191c1e","tertiary-fixed-dim":"#4edea3","on-secondary-fixed":"#001551","outline":"#74777e","surface-container-high":"#e6e8ea","on-secondary-container":"#fffbff","surface-container-low":"#f2f4f6","surface-variant":"#e0e3e5","on-primary-container":"#7991af","surface-container":"#eceef0","primary-fixed-dim":"#b0c9e8","on-background":"#191c1e","on-secondary":"#ffffff","on-primary-fixed":"#011d35","inverse-surface":"#2d3133","surface-container-lowest":"#ffffff","on-error":"#ffffff","surface-container-highest":"#e0e3e5","on-tertiary-fixed-variant":"#005236","secondary-container":"#4069f2","on-tertiary-fixed":"#002113","inverse-primary":"#b0c9e8","secondary-fixed":"#dce1ff","on-primary":"#ffffff","error":"#ba1a1a","on-secondary-fixed-variant":"#0039b5","surface":"#f7f9fb","surface-tint":"#49607c"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{"space-lg":"1.5rem","space-md":"1rem","space-xs":"0.25rem","margin":"2rem","gutter":"1.5rem","space-sm":"0.5rem","space-xl":"2rem"},"fontFamily":{"label-lg":["Inter"],"body-lg":["Inter"],"headline-md":["Plus Jakarta Sans"],"label-sm":["Inter"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"title-md":["Inter"],"title-lg":["Plus Jakarta Sans"],"body-md":["Inter"],"body-sm":["Inter"],"headline-lg":["Plus Jakarta Sans"],"label-md":["Inter"]},"fontSize":{"label-lg":["14px",{"lineHeight":"20px","fontWeight":"500"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}],"headline-md":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"600"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.02em","fontWeight":"600"}],"headline-lg-mobile":["24px",{"lineHeight":"32px","letterSpacing":"-0.015em","fontWeight":"700"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"title-md":["16px",{"lineHeight":"24px","fontWeight":"600"}],"title-lg":["18px",{"lineHeight":"26px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"body-sm":["12px",{"lineHeight":"18px","fontWeight":"400"}],"headline-lg":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"700"}],"label-md":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}]}}}}</script></head><body class="bg-surface font-body-md text-body-md text-on-surface"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex flex-col pt-space-lg pb-space-xl"><div class="px-space-lg mb-space-xl flex items-center gap-space-sm"><span class="material-symbols-outlined text-secondary text-[24px]">verified_user</span><span class="font-headline-sm text-headline-sm text-primary">PinjolLegal</span></div><nav class="flex-1 px-space-md flex flex-col gap-space-xs overflow-y-auto" data-active-classes="bg-primary-container text-on-primary-container font-bold"><a aria-current="page" class="flex items-center px-space-md py-space-sm rounded-xl transition-all bg-primary-container text-on-primary-container font-bold" data-path="verifikasi-identitas" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">badge</span>Verifikasi Identitas</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="profil-&amp;-kebutuhan" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">tune</span>Profil &amp; Kebutuhan</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="cek-legalitas-pinjol" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">fact_check</span>Cek Legalitas Pinjol</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="rekomendasi-pinjaman" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">recommend</span>Rekomendasi Pinjaman</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="laporan-&amp;-riwayat" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">history</span>Laporan &amp; Riwayat</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="edukasi-risiko" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">school</span>Edukasi Risiko</a><a class="flex items-center px-space-md py-space-sm rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="portal-penyelenggara-&amp;-ojk" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">account_balance</span>Portal Penyelenggara &amp; OJK</a></nav></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-margin flex items-center justify-between"><div class="flex items-center gap-space-md"><img alt="Logo PinjolLegal" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqV0SLRc6jiP0aP6T0VPqy8Mu7loAgWpzI-PTXWmY4Erf3gC4PFrRk-mAeXRbBD4sh9ljD-VnwjnK8Ri4o60qtTIALcRKKGOPxwd_s_wrKeTbWt3SnI-Rezcky2Q-g3KwIWrP8ABxb-VG01g5UOYeAlQvMeZft-l5c-tfLqt5AEyFbLnu05x5t5IVnO9AHojm58wkfCostrdsFhUqrOzVUSdK4uIox2aoOjEl4DfU"/><span class="font-title-md text-title-md text-primary hidden sm:inline">Sistem Rekomendasi Pinjaman Online Legal</span></div><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">verified</span><span>Terverifikasi OJK</span></div><div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm"><span class="material-symbols-outlined text-[16px]">how_to_reg</span><span>Status: Terverifikasi</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface w-full px-margin"><div class="flex flex-col w-full pb-space-xl">
+<!-- Top Asymmetric Editorial Header & Status Strip -->
+<div class="grid grid-cols-12 gap-gutter pt-space-lg pb-space-lg items-end">
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary bg-secondary-fixed px-space-sm py-space-xs rounded-lg">UC-01 / Kepatuhan Identitas</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">•</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">RegTech OJK POJK 10/2022</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-primary mt-space-xs">Verifikasi Identitas Pengguna</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+        Lengkapi validasi identitas dasar Anda untuk membuka akses penuh ke sistem rekomendasi pinjaman online legal berizin OJK.
+      </p>
+</div>
+<!-- Live Verification Status Indicator Card -->
+<div class="col-span-12 lg:col-span-4 flex justify-start lg:justify-end">
+<div class="bg-surface-container-lowest shadow-sm rounded-xl p-space-md flex items-center gap-space-md w-full lg:w-auto transition-all duration-300" id="status-card">
+<div class="w-12 h-12 rounded-xl bg-error-container flex items-center justify-center shrink-0 transition-colors duration-300" id="status-icon-wrap">
+<span class="material-symbols-outlined text-error text-[24px]" id="status-icon">gpp_maybe</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm uppercase text-on-surface-variant">Status Verifikasi</span>
+<div class="flex items-center gap-space-xs mt-space-xs">
+<span class="w-2.5 h-2.5 rounded-full bg-error animate-pulse" id="status-dot"></span>
+<span class="font-title-md text-title-md text-error truncate" id="status-text">Belum Terverifikasi</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Bento Grid: Form Card (Left 7 cols) + 3-Step Flow & Security Visuals (Right 5 cols) -->
+<div class="grid grid-cols-12 gap-gutter items-start mt-space-sm">
+<!-- Primary Verification Form Card -->
+<div class="col-span-12 lg:col-span-7 bg-surface-container-lowest rounded-xl shadow-md p-space-xl relative overflow-hidden">
+<!-- Subtle Decorative Background Accent -->
+<div class="absolute -top-24 -right-24 w-64 h-64 rounded-full bg-secondary/5 pointer-events-none"></div>
+<div class="flex items-center justify-between mb-space-lg relative z-10">
+<div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Formulir Validasi</span>
+<h2 class="font-headline-sm text-headline-sm text-primary mt-space-xs">Data Identitas Utama</h2>
+</div>
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[20px]">badge</span>
+</div>
+</div>
+<form class="flex flex-col gap-space-lg relative z-10" id="verification-form" novalidate="">
+<!-- Input 1: ID Pengguna (6 digit numerik) -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface" for="user-id">ID Pengguna</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">6 Digit Numerik</span>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-on-surface-variant text-[20px]">fingerprint</span>
+<input class="w-full bg-surface-container-low text-on-surface font-body-lg text-body-lg pl-12 pr-12 py-3.5 rounded-xl focus:outline-none focus:bg-surface-container-lowest focus:shadow-sm transition-all tabular-nums tracking-wider" id="user-id" inputmode="numeric" maxlength="6" name="user-id" placeholder="Contoh: 292403" type="text" value="292403"/>
+<span class="material-symbols-outlined absolute right-4 text-on-tertiary-container text-[20px] hidden" id="id-check">check_circle</span>
+</div>
+<p class="font-body-sm text-body-sm text-error hidden" id="id-error">ID Pengguna harus terdiri dari tepat 6 digit angka.</p>
+</div>
+<!-- Input 2: Email Aktif -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface" for="user-email">Email Aktif</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Untuk Notifikasi &amp; Laporan</span>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-on-surface-variant text-[20px]">mail</span>
+<input class="w-full bg-surface-container-low text-on-surface font-body-lg text-body-lg pl-12 pr-12 py-3.5 rounded-xl focus:outline-none focus:bg-surface-container-lowest focus:shadow-sm transition-all" id="user-email" name="user-email" placeholder="Contoh: caesar.yusri@email.com" type="email" value="caesar.yusri@email.com"/>
+<span class="material-symbols-outlined absolute right-4 text-on-tertiary-container text-[20px] hidden" id="email-check">check_circle</span>
+</div>
+<p class="font-body-sm text-body-sm text-error hidden" id="email-error">Masukkan alamat email aktif yang valid.</p>
+</div>
+<!-- Input 3: Nomor Ponsel Aktif -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<label class="font-label-lg text-label-lg text-on-surface" for="user-phone">Nomor Ponsel Aktif</label>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Terhubung WhatsApp / SMS</span>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-4 text-on-surface-variant text-[20px]">smartphone</span>
+<input class="w-full bg-surface-container-low text-on-surface font-body-lg text-body-lg pl-12 pr-12 py-3.5 rounded-xl focus:outline-none focus:bg-surface-container-lowest focus:shadow-sm transition-all tabular-nums" id="user-phone" inputmode="numeric" name="user-phone" placeholder="Contoh: 081234567890" type="tel" value="081234567890"/>
+<span class="material-symbols-outlined absolute right-4 text-on-tertiary-container text-[20px] hidden" id="phone-check">check_circle</span>
+</div>
+<p class="font-body-sm text-body-sm text-error hidden" id="phone-error">Nomor ponsel harus diawali 08 dan terdiri dari 10–14 digit.</p>
+</div>
+<!-- Submit Action & Feedback -->
+<div class="pt-space-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-space-md">
+<button class="bg-secondary hover:bg-on-secondary-fixed-variant text-on-secondary font-label-lg text-label-lg px-space-xl py-3.5 rounded-xl shadow-sm hover:shadow-md transition-all flex items-center justify-center gap-space-sm cursor-pointer" id="verify-btn" type="submit">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+<span id="btn-label">Verifikasi Identitas</span>
+</button>
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-secondary">lock</span>
+<span class="font-body-sm text-body-sm">Enkripsi AES-256 End-to-End</span>
+</div>
+</div>
+</form>
+<!-- Inline Success Banner (Hidden by default, shown on verification) -->
+<div class="hidden mt-space-lg bg-tertiary-fixed rounded-xl p-space-md flex items-start gap-space-md transition-all" id="success-banner">
+<span class="material-symbols-outlined text-on-tertiary-fixed text-[24px] shrink-0" style="font-variation-settings: 'FILL' 1;">verified</span>
+<div class="flex flex-col gap-space-xs">
+<span class="font-title-md text-title-md text-on-tertiary-fixed">Identitas Berhasil Diverifikasi</span>
+<p class="font-body-sm text-body-sm text-on-tertiary-fixed-variant">
+            Akun Anda dengan ID <strong class="tabular-nums" id="verified-id-display">292403</strong> telah tervalidasi. Anda kini dapat melanjutkan ke tahap Profil &amp; Kebutuhan Pinjaman.
+          </p>
+</div>
+</div>
+</div>
+<!-- Right Column: 3-Step Verification Flow + Data Security Panel -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-gutter">
+<!-- Panel Ringkas Alur Verifikasi 3 Langkah -->
+<div class="bg-primary text-on-primary rounded-xl p-space-xl shadow-md relative overflow-hidden">
+<div class="absolute -bottom-16 -right-16 w-48 h-48 rounded-full bg-secondary/20 pointer-events-none"></div>
+<div class="flex items-center justify-between mb-space-lg relative z-10">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-primary-fixed-dim">Panduan Singkat</span>
+<h3 class="font-headline-sm text-headline-sm text-on-primary mt-space-xs">Alur Verifikasi 3 Langkah</h3>
+</div>
+<span class="font-label-sm text-label-sm bg-primary-container text-primary-fixed px-space-sm py-space-xs rounded-lg">Wajib</span>
+</div>
+<div class="flex flex-col gap-space-md relative z-10">
+<!-- Step 1 -->
+<div class="flex items-start gap-space-md bg-primary-container/80 p-space-md rounded-xl">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-lg text-label-lg shrink-0">1</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-primary">Validasi Identitas Dasar</span>
+<span class="font-body-sm text-body-sm text-primary-fixed-dim mt-space-xs">Masukkan ID Pengguna (6 digit), email aktif, dan nomor ponsel untuk pencocokan sistem.</span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex items-start gap-space-md bg-primary-container/50 p-space-md rounded-xl">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-primary flex items-center justify-center font-label-lg text-label-lg shrink-0">2</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-primary">Profil &amp; Kebutuhan Pinjaman</span>
+<span class="font-body-sm text-body-sm text-primary-fixed-dim mt-space-xs">Tentukan nominal dana, tenor cicilan, serta kemampuan bayar bulanan Anda.</span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="flex items-start gap-space-md bg-primary-container/50 p-space-md rounded-xl">
+<div class="w-8 h-8 rounded-full bg-surface-container-high text-primary flex items-center justify-center font-label-lg text-label-lg shrink-0">3</div>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md text-on-primary">Rekomendasi Pinjol Legal OJK</span>
+<span class="font-body-sm text-body-sm text-primary-fixed-dim mt-space-xs">Dapatkan daftar penyelenggara berizin resmi OJK dengan bunga transparan.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Informasi Keamanan Data Pribadi -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-tertiary-fixed flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-tertiary-fixed text-[24px]">shield_lock</span>
+</div>
+<div>
+<h3 class="font-title-md text-title-md text-primary">Keamanan Data Pribadi</h3>
+<span class="font-label-sm text-label-sm text-on-tertiary-container">Kepatuhan UU PDP &amp; Standar OJK</span>
+</div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Data Anda hanya digunakan untuk proses verifikasi internal dan pencocokan kelayakan rekomendasi pinjaman legal. PinjolLegal <strong>tidak pernah</strong> mengakses daftar kontak, galeri foto, atau membagikan data pribadi Anda kepada pihak ketiga tanpa persetujuan.
+        </p>
+<div class="grid grid-cols-2 gap-space-sm pt-space-xs">
+<div class="bg-surface-container-low rounded-lg p-space-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px]">enhanced_encryption</span>
+<span class="font-label-sm text-label-sm text-on-surface">Enkripsi SSL/TLS</span>
+</div>
+<div class="bg-surface-container-low rounded-lg p-space-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px]">policy</span>
+<span class="font-label-sm text-label-sm text-on-surface">Audit Berkala OJK</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+  (function() {
+    const form = document.getElementById('verification-form');
+    const userIdInput = document.getElementById('user-id');
+    const emailInput = document.getElementById('user-email');
+    const phoneInput = document.getElementById('user-phone');
+
+    const idError = document.getElementById('id-error');
+    const emailError = document.getElementById('email-error');
+    const phoneError = document.getElementById('phone-error');
+
+    const idCheck = document.getElementById('id-check');
+    const emailCheck = document.getElementById('email-check');
+    const phoneCheck = document.getElementById('phone-check');
+
+    const statusCard = document.getElementById('status-card');
+    const statusIconWrap = document.getElementById('status-icon-wrap');
+    const statusIcon = document.getElementById('status-icon');
+    const statusDot = document.getElementById('status-dot');
+    const statusText = document.getElementById('status-text');
+
+    const successBanner = document.getElementById('success-banner');
+    const verifiedIdDisplay = document.getElementById('verified-id-display');
+    const btnLabel = document.getElementById('btn-label');
+
+    // Enforce numeric-only on ID Pengguna & Nomor Ponsel
+    userIdInput.addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g, '').slice(0, 6);
+      validateId();
+    });
+
+    phoneInput.addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g, '').slice(0, 14);
+      validatePhone();
+    });
+
+    emailInput.addEventListener('input', validateEmail);
+
+    function validateId() {
+      const valid = /^\d{6}$/.test(userIdInput.value.trim());
+      idError.classList.toggle('hidden', valid);
+      idCheck.classList.toggle('hidden', !valid);
+      return valid;
+    }
+
+    function validateEmail() {
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+      emailError.classList.toggle('hidden', valid);
+      emailCheck.classList.toggle('hidden', !valid);
+      return valid;
+    }
+
+    function validatePhone() {
+      const valid = /^08\d{8,12}$/.test(phoneInput.value.trim());
+      phoneError.classList.toggle('hidden', valid);
+      phoneCheck.classList.toggle('hidden', !valid);
+      return valid;
+    }
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const isIdValid = validateId();
+      const isEmailValid = validateEmail();
+      const isPhoneValid = validatePhone();
+
+      if (isIdValid && isEmailValid && isPhoneValid) {
+        // Update Status Indicator to Terverifikasi
+        statusIconWrap.classList.remove('bg-error-container');
+        statusIconWrap.classList.add('bg-tertiary-fixed');
+        statusIcon.textContent = 'verified_user';
+        statusIcon.classList.remove('text-error');
+        statusIcon.classList.add('text-on-tertiary-fixed');
+
+        statusDot.classList.remove('bg-error', 'animate-pulse');
+        statusDot.classList.add('bg-on-tertiary-container');
+
+        statusText.textContent = 'Terverifikasi';
+        statusText.classList.remove('text-error');
+        statusText.classList.add('text-on-tertiary-container');
+
+        verifiedIdDisplay.textContent = userIdInput.value.trim();
+        successBanner.classList.remove('hidden');
+        btnLabel.textContent = 'Identitas Terverifikasi';
+      }
+    });
+  })();
+</script></main></div></body></html>
