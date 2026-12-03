@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PinjolLegal
 
-## Getting Started
+Sistem rekomendasi pinjaman online legal berbasis Next.js 16 + MySQL. Aplikasi
+memverifikasi legalitas penyelenggara, mengelola profil risiko pengguna, dan
+memberi rekomendasi produk pinjaman legal berizin OJK dengan metode SAW.
 
-First, run the development server:
+## Prasyarat
+
+- Node.js 20+ (proyek ini diuji dengan Node 26)
+- MySQL 8 atau MariaDB 10.6+ yang sedang berjalan
+
+## Setup
+
+1. Salin konfigurasi database, lalu sesuaikan kredensial:
+
+   ```bash
+   cp .env.example .env.local
+   ```
+
+   Isi `DB_USER` / `DB_PASSWORD` sesuai instance MySQL Anda.
+
+2. Buat database, tabel, dan data demo:
+
+   ```bash
+   npm run db:setup
+   ```
+
+   Perintah ini menjalankan `npm run db:schema` lalu `npm run db:seed`.
+   Database yang dibuat mengikuti nilai `DB_NAME` (default `deteksi_pinjol`).
+
+3. Jalankan aplikasi:
+
+   ```bash
+   npm run dev
+   ```
+
+   Buka [http://localhost:3000](http://localhost:3000).
+
+## Akun demo
+
+| Peran          | Email                     | Kata sandi       |
+| -------------- | ------------------------- | ---------------- |
+| Pengguna       | `pengguna@demo.com`       | `Pengguna123`    |
+| Penyelenggara  | `penyelenggara@demo.com`  | `Penyelenggara123` |
+| OJK / Admin    | `ojk@demo.com`            | `Ojk123`         |
+
+Akun Pengguna dibuat belum terverifikasi. Selesaikan **Verifikasi Identitas**
+(UC-01) untuk membuka profil, cek legalitas, dan rekomendasi.
+
+## Peran & hak akses
+
+- **Pengguna** — verifikasi identitas, profil & kebutuhan pinjaman, cek
+  legalitas, rekomendasi, edukasi, dan laporan.
+- **Penyelenggara** — hanya dapat melihat/mengubah penyelenggara dan produk
+  miliknya sendiri. Status izin hanya dapat diubah oleh OJK.
+- **OJK / Admin** — mengelola seluruh penyelenggara, produk, kriteria & bobot,
+  mencabut/mengaktifkan izin, serta membaca audit log.
+
+Data sesi disimpan di tabel `sesi` dengan token yang di-hash SHA-256 dan cookie
+`httpOnly`. Kata sandi di-hash memakai bcrypt.
+
+## Perintah berguna
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm run build       # build produksi
+npm run lint        # ESLint
+npm run db:schema   # buat/perbarui tabel
+npm run db:seed     # isi ulang data demo (upsert)
+npm run db:setup    # schema + seed
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Skema lengkap ada di `db/schema.sql`, sedangkan data awal berada di
+`db/seed-data.json` dan diisi oleh `scripts/seed.mjs`.

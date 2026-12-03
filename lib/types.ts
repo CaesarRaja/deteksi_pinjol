@@ -29,6 +29,8 @@ export interface Penyelenggara {
   namaAplikasi: string;
   nomorIzin: string;
   statusLegal: "Legal" | "Ilegal";
+  /** Akun peran Penyelenggara pemilik data ini (null untuk data milik OJK). */
+  idPemilik?: string | null;
 }
 
 export interface ProdukPinjaman {
@@ -94,3 +96,28 @@ export interface MateriEdukasi {
 
 export type FilterLaporan = "Verifikasi" | "Rekomendasi" | "Semua";
 export type FormatLaporan = "PDF" | "Excel";
+
+export interface AuditLog {
+  idAudit: string;
+  idAktor: string | null;
+  namaAktor: string | null;
+  aksi: string;
+  entitas: string;
+  idEntitas: string | null;
+  detail: string | null;
+  tanggal: string;
+}
+
+export interface StatistikDashboard {
+  penyelenggaraLegal: number;
+  penyelenggaraIlegal: number;
+  totalProduk: number;
+  totalKriteria: number;
+  totalVerifikasi: number;
+  totalRekomendasi: number;
+}
+
+/** Bentuk hasil Server Action agar aman diserialisasi ke client. */
+export type HasilAksi<T = undefined> =
+  | { ok: true; pesan: string; data?: T }
+  | { ok: false; pesan: string; data?: T };
