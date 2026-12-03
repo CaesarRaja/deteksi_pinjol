@@ -94,7 +94,7 @@ export async function requireUser(): Promise<Pengguna> {
 
 export async function requireRole(peran: Peran[]): Promise<Pengguna> {
   const pengguna = await requireUser();
-  if (!peran.includes(pengguna.peran)) redirect("/");
+  if (!peran.includes(pengguna.peran)) redirect("/beranda");
   return pengguna;
 }
 

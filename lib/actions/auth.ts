@@ -72,7 +72,7 @@ export async function daftarAction(input: {
   });
 
   await buatSesi(dibuat.idNumerik);
-  redirect("/");
+  redirect("/beranda");
 }
 
 export async function masukAction(input: {
@@ -104,7 +104,7 @@ export async function masukAction(input: {
     idEntitas: String(ditemukan.idNumerik),
   });
 
-  redirect("/");
+  redirect("/beranda");
 }
 
 export async function keluarAction(): Promise<void> {

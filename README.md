@@ -34,7 +34,8 @@ memberi rekomendasi produk pinjaman legal berizin OJK dengan metode SAW.
    npm run dev
    ```
 
-   Buka [http://localhost:3000](http://localhost:3000).
+   Buka [http://localhost:3000](http://localhost:3000) untuk landing page publik.
+   Setelah masuk, dashboard tersedia di `/beranda` sesuai peran akun Anda.
 
 ## Akun demo
 

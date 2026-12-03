@@ -4,7 +4,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <header className="h-16 flex items-center px-4 sm:px-8 border-b border-outline-variant/50 bg-surface-container-lowest">
-        <Link href="/login" className="flex items-center gap-3">
+        <Link href="/" className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center">
             <span className="material-symbols-outlined text-on-primary text-[20px]">
               account_balance_wallet

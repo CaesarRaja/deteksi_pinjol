@@ -45,7 +45,7 @@ export function ModalVerifikasi({ fitur }: { fitur: string }) {
             Verifikasi Sekarang
           </Link>
           <Link
-            href="/"
+            href="/beranda"
             className="inline-flex items-center justify-center gap-2 bg-surface-container-low hover:bg-surface-container text-on-surface text-sm font-semibold px-4 py-3 rounded-xl transition-colors"
           >
             Kembali ke Beranda

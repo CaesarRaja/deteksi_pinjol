@@ -8,7 +8,7 @@ import type { Pengguna } from "@/lib/types";
 type ItemNav = { href: string; label: string; icon: string };
 
 const navPengguna: ItemNav[] = [
-  { href: "/", label: "Beranda", icon: "space_dashboard" },
+  { href: "/beranda", label: "Beranda", icon: "space_dashboard" },
   { href: "/verifikasi", label: "Verifikasi Identitas", icon: "fingerprint" },
   { href: "/profil", label: "Profil & Kebutuhan", icon: "person_outline" },
   { href: "/legalitas", label: "Cek Legalitas", icon: "gpp_maybe" },
@@ -18,14 +18,14 @@ const navPengguna: ItemNav[] = [
 ];
 
 const navPenyelenggara: ItemNav[] = [
-  { href: "/", label: "Beranda", icon: "space_dashboard" },
+  { href: "/beranda", label: "Beranda", icon: "space_dashboard" },
   { href: "/admin/penyelenggara", label: "Penyelenggara Saya", icon: "account_balance" },
   { href: "/admin/produk", label: "Produk Pinjaman", icon: "payments" },
   { href: "/edukasi", label: "Edukasi", icon: "school" },
 ];
 
 const navOJK: ItemNav[] = [
-  { href: "/", label: "Beranda", icon: "space_dashboard" },
+  { href: "/beranda", label: "Beranda", icon: "space_dashboard" },
   { href: "/admin/penyelenggara", label: "Penyelenggara", icon: "account_balance" },
   { href: "/admin/produk", label: "Produk Pinjaman", icon: "payments" },
   { href: "/admin/kriteria", label: "Kriteria & Bobot", icon: "tune" },
@@ -78,12 +78,12 @@ export function AppShell({
   const nav = daftarNav(pengguna.peran);
 
   const aktif = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+    href === "/beranda" ? pathname === "/beranda" : pathname.startsWith(href);
 
   return (
     <div className="min-h-screen bg-background">
       <header className="sticky top-0 z-30 h-16 bg-surface-container-lowest/95 backdrop-blur border-b border-outline-variant/50 flex items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-3">
+        <Link href="/beranda" className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center">
             <span className="material-symbols-outlined text-on-primary text-[20px]">
               account_balance_wallet
