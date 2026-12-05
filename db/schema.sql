@@ -49,7 +49,7 @@ CREATE TABLE IF NOT EXISTS penyelenggara (
   nama             VARCHAR(120) NOT NULL,
   nama_aplikasi    VARCHAR(80)  NOT NULL,
   nomor_izin       VARCHAR(60)  NOT NULL,
-  status_legal     ENUM('Legal','Ilegal') NOT NULL DEFAULT 'Legal',
+  status_legal     ENUM('Legal','Ilegal','Menunggu Verifikasi') NOT NULL DEFAULT 'Menunggu Verifikasi',
   id_pemilik       BIGINT UNSIGNED NULL,
   created_at       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at       TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
@@ -116,7 +116,7 @@ CREATE TABLE IF NOT EXISTS riwayat_sistem (
 CREATE TABLE IF NOT EXISTS hasil_verifikasi (
   id_riwayat         BIGINT UNSIGNED NOT NULL,
   nama_aplikasi      VARCHAR(120) NOT NULL,
-  status_legal       ENUM('Legal','Ilegal','Tidak Terdaftar') NOT NULL,
+  status_legal       ENUM('Legal','Ilegal','Tidak Terdaftar','Menunggu Verifikasi') NOT NULL,
   izin_mencurigakan  JSON NOT NULL,
   peringatan         TEXT NOT NULL,
   id_penyelenggara   BIGINT UNSIGNED NULL,
@@ -179,3 +179,13 @@ CREATE TABLE IF NOT EXISTS audit_log (
   CONSTRAINT fk_audit_aktor FOREIGN KEY (id_aktor)
     REFERENCES pengguna (id_pengguna) ON DELETE SET NULL
 ) ENGINE=InnoDB;
+
+-- Migrasi idempoten untuk basis data lama: status "Menunggu Verifikasi"
+-- memisahkan penyelenggara baru yang belum disetujui OJK dari izin yang dicabut.
+ALTER TABLE penyelenggara
+  MODIFY status_legal ENUM('Legal','Ilegal','Menunggu Verifikasi')
+    NOT NULL DEFAULT 'Menunggu Verifikasi';
+
+ALTER TABLE hasil_verifikasi
+  MODIFY status_legal ENUM('Legal','Ilegal','Tidak Terdaftar','Menunggu Verifikasi')
+    NOT NULL;

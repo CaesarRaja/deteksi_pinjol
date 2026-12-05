@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { requireRole } from "@/lib/auth";
-import { ambilProfil } from "@/lib/repositori";
+import {
+  ambilKriteria,
+  ambilPenyelenggara,
+  ambilProduk,
+  ambilProfil,
+} from "@/lib/repositori";
+import { hitungRekomendasi } from "@/lib/logic";
 import { PageHeader, StatusPill } from "@/components/ui";
 import { ProfilForm } from "./form";
 
@@ -8,7 +14,30 @@ export const instant = false;
 
 export default async function ProfilPage() {
   const pengguna = await requireRole(["Pengguna"]);
-  const profil = await ambilProfil(pengguna.idPengguna);
+  const [profil, produk, penyelenggara, kriteria] = await Promise.all([
+    ambilProfil(pengguna.idPengguna),
+    ambilProduk(),
+    ambilPenyelenggara(),
+    ambilKriteria(),
+  ]);
+
+  // Produk acuan untuk pratinjau cicilan: produk unggulan bila profil sudah
+  // ada, atau produk legal dengan bunga terendah bila belum ada.
+  const legal = new Set(
+    penyelenggara
+      .filter((p) => p.statusLegal === "Legal")
+      .map((p) => p.idPenyelenggara),
+  );
+  const produkLegal = produk.filter((p) => legal.has(p.idPenyelenggara));
+  const unggulan = profil
+    ? hitungRekomendasi(profil, produk, penyelenggara, kriteria).items[0]
+    : undefined;
+  const termurah = [...produkLegal].sort((a, b) => a.bunga - b.bunga)[0];
+  const acuan = unggulan
+    ? { nama: unggulan.namaProduk, bunga: unggulan.bunga, biaya: unggulan.biaya }
+    : termurah
+      ? { nama: termurah.namaProduk, bunga: termurah.bunga, biaya: termurah.biaya }
+      : null;
 
   return (
     <>
@@ -40,6 +69,7 @@ export default async function ProfilPage() {
       <ProfilForm
         terverifikasi={pengguna.statusVerifikasi === "Terverifikasi"}
         awal={profil}
+        acuan={acuan}
       />
     </>
   );

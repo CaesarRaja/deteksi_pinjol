@@ -105,7 +105,11 @@ export function LegalitasForm() {
       {hasil ? (
         <Card
           className={`p-5 sm:p-6 overflow-hidden border-l-4 ${
-            hasil.statusLegal === "Legal" ? "border-on-tertiary-container" : "border-error"
+            hasil.statusLegal === "Legal"
+              ? "border-on-tertiary-container"
+              : hasil.statusLegal === "Menunggu Verifikasi"
+                ? "border-secondary"
+                : "border-error"
           }`}
         >
           <div className="flex items-start justify-between gap-3 mb-4">
@@ -123,11 +127,17 @@ export function LegalitasForm() {
             className={`rounded-xl p-4 flex items-start gap-3 ${
               hasil.statusLegal === "Legal"
                 ? "bg-tertiary-fixed text-on-tertiary-fixed"
-                : "bg-error-container text-on-error-container"
+                : hasil.statusLegal === "Menunggu Verifikasi"
+                  ? "bg-secondary-fixed text-on-secondary-fixed"
+                  : "bg-error-container text-on-error-container"
             }`}
           >
             <span className="material-symbols-outlined text-[22px] shrink-0">
-              {hasil.statusLegal === "Legal" ? "verified" : "warning"}
+              {hasil.statusLegal === "Legal"
+                ? "verified"
+                : hasil.statusLegal === "Menunggu Verifikasi"
+                  ? "schedule"
+                  : "warning"}
             </span>
             <p className="text-xs leading-relaxed">{hasil.peringatan}</p>
           </div>

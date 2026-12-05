@@ -6,14 +6,47 @@ export const POLA_PONSEL = /^08\d{8,12}$/;
 export const bersihkanTeks = (value: unknown): string =>
   typeof value === "string" ? value.trim() : "";
 
+/**
+ * Mengubah input angka yang mungkin berformat Indonesia menjadi number.
+ * Contoh: "Rp 1.000.000" -> 1000000, "12,5" -> 12.5, "12.5" -> 12.5.
+ */
 export const keAngka = (value: unknown): number => {
   if (typeof value === "number") return Number.isFinite(value) ? value : 0;
-  if (typeof value === "string") {
-    const bersih = value.replace(/[^\d.-]/g, "");
-    const angka = Number(bersih);
-    return Number.isFinite(angka) ? angka : 0;
+  if (typeof value !== "string") return 0;
+
+  let teks = value.trim().replace(/[^\d.,-]/g, "");
+  if (!teks) return 0;
+
+  const negatif = teks.startsWith("-");
+  teks = teks.replace(/-/g, "");
+
+  const adaTitik = teks.includes(".");
+  const adaKoma = teks.includes(",");
+
+  if (adaTitik && adaKoma) {
+    // Pemisah desimal adalah tanda yang muncul paling akhir.
+    if (teks.lastIndexOf(",") > teks.lastIndexOf(".")) {
+      teks = teks.replace(/\./g, "").replace(/,/g, ".");
+    } else {
+      teks = teks.replace(/,/g, "");
+    }
+  } else if (adaKoma) {
+    const bagian = teks.split(",");
+    const ribuan =
+      bagian.length > 2 ||
+      (bagian.length === 2 && bagian[1].length === 3 && bagian[0].length > 0);
+    teks = ribuan ? teks.replace(/,/g, "") : teks.replace(/,/g, ".");
+  } else if (adaTitik) {
+    const bagian = teks.split(".");
+    const ribuan =
+      bagian.length > 2 ||
+      (bagian.length === 2 && bagian[1].length === 3 && bagian[0].length > 0);
+    teks = ribuan ? bagian.join("") : teks;
   }
-  return 0;
+
+  const angka = Number(teks);
+  if (!Number.isFinite(angka)) return 0;
+  return negatif ? -angka : angka;
 };
 
 export function validasiKredensial(input: {
@@ -59,6 +92,12 @@ export function validasiPenyelenggara(input: {
   if (!input.namaAplikasi) return "Nama aplikasi wajib diisi.";
   if (!input.nomorIzin) return "Nomor izin OJK wajib diisi.";
   if (input.nomorIzin.length > 60) return "Nomor izin terlalu panjang.";
+  if (!/[0-9]/.test(input.nomorIzin)) {
+    return "Nomor izin OJK harus memuat angka.";
+  }
+  if (!/^[A-Za-z0-9][A-Za-z0-9 ./_-]*$/.test(input.nomorIzin)) {
+    return "Format nomor izin OJK tidak valid.";
+  }
   return null;
 }
 

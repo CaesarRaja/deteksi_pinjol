@@ -82,7 +82,7 @@ export function AppShell({
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 h-16 bg-surface-container-lowest/95 backdrop-blur border-b border-outline-variant/50 flex items-center justify-between px-4 sm:px-6">
+      <header className="sticky top-0 z-30 h-16 bg-surface-container-lowest/95 backdrop-blur border-b border-outline-variant/50 flex items-center justify-between px-4 sm:px-6 print:hidden">
         <Link href="/beranda" className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-lg bg-primary flex items-center justify-center">
             <span className="material-symbols-outlined text-on-primary text-[20px]">
@@ -127,7 +127,7 @@ export function AppShell({
       </header>
 
       <div className="flex">
-        <aside className="hidden lg:flex w-64 shrink-0 h-[calc(100vh-4rem)] sticky top-16 flex-col gap-6 p-4 bg-surface-container-lowest border-r border-outline-variant/50 overflow-y-auto">
+        <aside className="hidden lg:flex w-64 shrink-0 h-[calc(100vh-4rem)] sticky top-16 flex-col gap-6 p-4 bg-surface-container-lowest border-r border-outline-variant/50 overflow-y-auto print:hidden">
           <div>
             <p className="px-3 mb-2 text-[10px] font-semibold uppercase tracking-widest text-on-surface-variant">
               Menu {pengguna.peran}
@@ -148,12 +148,12 @@ export function AppShell({
           </div>
         </aside>
 
-        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-8">
+        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 pb-24 lg:pb-8 print:p-0">
           {children}
         </main>
       </div>
 
-      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant/50 flex items-center justify-around px-1 py-1.5">
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-surface-container-lowest border-t border-outline-variant/50 flex items-center justify-around px-1 py-1.5 print:hidden">
         {nav.slice(0, 5).map((item) => (
           <Link
             key={item.href}

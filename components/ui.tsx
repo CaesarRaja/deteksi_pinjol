@@ -100,11 +100,17 @@ export function StatusPill({
   status,
   small = false,
 }: {
-  status: "Legal" | "Ilegal" | "Tidak Terdaftar" | "Terverifikasi" | "Belum Terverifikasi";
+  status:
+    | "Legal"
+    | "Ilegal"
+    | "Tidak Terdaftar"
+    | "Menunggu Verifikasi"
+    | "Terverifikasi"
+    | "Belum Terverifikasi";
   small?: boolean;
 }) {
-  const ok =
-    status === "Legal" || status === "Terverifikasi";
+  const ok = status === "Legal" || status === "Terverifikasi";
+  const menunggu = status === "Menunggu Verifikasi";
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-medium ${
@@ -112,11 +118,13 @@ export function StatusPill({
       } ${
         ok
           ? "bg-tertiary-fixed text-on-tertiary-fixed"
-          : "bg-error-container text-on-error-container"
+          : menunggu
+            ? "bg-secondary-fixed text-on-secondary-fixed"
+            : "bg-error-container text-on-error-container"
       }`}
     >
       <span className="material-symbols-outlined text-[14px]">
-        {ok ? "verified" : "gpp_maybe"}
+        {ok ? "verified" : menunggu ? "schedule" : "gpp_maybe"}
       </span>
       {status}
     </span>

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { requireUser } from "@/lib/auth";
 import {
   ambilAuditLog,
+  ambilKriteria,
   ambilPenyelenggara,
   ambilProduk,
   ambilProfil,
@@ -10,6 +11,7 @@ import {
   ambilStatistikDashboard,
   ambilStatistikPenyelenggara,
 } from "@/lib/repositori";
+import { hitungCicilanBulanan, hitungRekomendasi } from "@/lib/logic";
 import { formatRupiah, formatTanggal } from "@/lib/format";
 import { Card, PageHeader, SectionTitle, StatusPill } from "@/components/ui";
 import type { Pengguna } from "@/lib/types";
@@ -63,9 +65,25 @@ async function DashboardPengguna({ pengguna }: { pengguna: Pengguna }) {
   ]);
 
   const sisa = profil ? profil.penghasilan - profil.pengeluaran : 0;
+
+  // Gunakan cicilan produk unggulan agar rasio konsisten dengan rekomendasi.
+  let acuan: { bunga: number; biaya: number } | undefined;
+  if (profil) {
+    const [produk, penyelenggara, kriteria] = await Promise.all([
+      ambilProduk(),
+      ambilPenyelenggara(),
+      ambilKriteria(),
+    ]);
+    acuan = hitungRekomendasi(profil, produk, penyelenggara, kriteria).items[0];
+  }
+  const cicilan = profil
+    ? acuan
+      ? hitungCicilanBulanan(acuan, profil.jumlahPinjaman, profil.tenor)
+      : Math.round(profil.jumlahPinjaman / Math.max(profil.tenor, 1))
+    : 0;
   const rasio =
     profil && profil.penghasilan > 0
-      ? Math.round((profil.jumlahPinjaman / profil.penghasilan) * 100)
+      ? Math.round((cicilan / profil.penghasilan) * 100)
       : 0;
   const terverifikasi = pengguna.statusVerifikasi === "Terverifikasi";
 
@@ -144,7 +162,11 @@ async function DashboardPengguna({ pengguna }: { pengguna: Pengguna }) {
               <>
                 <div className="grid grid-cols-3 gap-3">
                   {[
-                    { label: "Rasio Cicilan", value: `${rasio}%`, sub: "dari penghasilan" },
+                    {
+                      label: "Rasio Cicilan",
+                      value: `${rasio}%`,
+                      sub: `${formatRupiah(cicilan)}/bln`,
+                    },
                     { label: "Sisa Bersih", value: formatRupiah(sisa), sub: "cashflow" },
                     { label: "Penghasilan", value: formatRupiah(profil.penghasilan), sub: "per bulan" },
                   ].map((x) => (
@@ -159,7 +181,7 @@ async function DashboardPengguna({ pengguna }: { pengguna: Pengguna }) {
                 </div>
                 <div className="mt-4">
                   <div className="flex justify-between text-[11px] text-on-surface-variant mb-1.5">
-                    <span>Rasio penggunaan penghasilan</span>
+                    <span>Rasio cicilan terhadap penghasilan</span>
                     <span className="tabular-nums">{rasio}% / 30%</span>
                   </div>
                   <div className="h-2 rounded-full bg-surface-container-high overflow-hidden">
@@ -281,7 +303,11 @@ async function DashboardPengguna({ pengguna }: { pengguna: Pengguna }) {
                     </div>
                     <span
                       className={`text-[10px] font-semibold shrink-0 ${
-                        v.statusLegal === "Legal" ? "text-on-tertiary-container" : "text-error"
+                        v.statusLegal === "Legal"
+                          ? "text-on-tertiary-container"
+                          : v.statusLegal === "Menunggu Verifikasi"
+                            ? "text-secondary"
+                            : "text-error"
                       }`}
                     >
                       {v.statusLegal}

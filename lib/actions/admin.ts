@@ -16,6 +16,7 @@ import type {
   Kriteria,
   Penyelenggara,
   ProdukPinjaman,
+  StatusLegalPenyelenggara,
 } from "@/lib/types";
 import {
   bersihkanTeks,
@@ -41,7 +42,7 @@ export async function simpanPenyelenggaraAction(input: {
   nama: string;
   namaAplikasi: string;
   nomorIzin: string;
-  statusLegal: "Legal" | "Ilegal";
+  statusLegal: StatusLegalPenyelenggara;
 }): Promise<HasilAksi<Penyelenggara>> {
   const pengguna = await requireRole(["OJK", "Penyelenggara"]);
 
@@ -51,8 +52,15 @@ export async function simpanPenyelenggaraAction(input: {
   const galat = validasiPenyelenggara({ nama, namaAplikasi, nomorIzin });
   if (galat) return { ok: false, pesan: galat };
 
-  let statusLegal: "Legal" | "Ilegal" = input.statusLegal === "Ilegal" ? "Ilegal" : "Legal";
+  // OJK boleh menetapkan status; penyelenggara baru wajib menunggu persetujuan.
+  let statusLegal: StatusLegalPenyelenggara =
+    input.statusLegal === "Ilegal"
+      ? "Ilegal"
+      : input.statusLegal === "Menunggu Verifikasi"
+        ? "Menunggu Verifikasi"
+        : "Legal";
   let idPemilik: string | null = null;
+  let menungguVerifikasiUlang = false;
 
   if (pengguna.peran === "Penyelenggara") {
     idPemilik = pengguna.idPengguna;
@@ -64,10 +72,17 @@ export async function simpanPenyelenggaraAction(input: {
           pesan: "Anda hanya dapat mengubah data penyelenggara milik Anda.",
         };
       }
-      // Hanya OJK yang boleh mengubah status izin.
-      statusLegal = lama.statusLegal;
+      // Hanya OJK yang boleh mengubah status izin. Perubahan nomor izin
+      // membatalkan verifikasi lama dan wajib ditinjau ulang OJK.
+      if (lama.nomorIzin.toLowerCase() !== nomorIzin.toLowerCase()) {
+        statusLegal = "Menunggu Verifikasi";
+        menungguVerifikasiUlang = true;
+      } else {
+        statusLegal = lama.statusLegal;
+      }
     } else {
-      statusLegal = "Legal";
+      // Penyelenggara baru tidak boleh langsung mengklaim berizin OJK.
+      statusLegal = "Menunggu Verifikasi";
     }
   }
 
@@ -93,8 +108,12 @@ export async function simpanPenyelenggaraAction(input: {
     return {
       ok: true,
       pesan: input.idPenyelenggara
-        ? "Data penyelenggara berhasil diperbarui."
-        : "Penyelenggara baru berhasil ditambahkan.",
+        ? menungguVerifikasiUlang
+          ? "Nomor izin berubah. Data akan tampil kembali setelah diverifikasi ulang OJK."
+          : "Data penyelenggara berhasil diperbarui."
+        : statusLegal === "Menunggu Verifikasi"
+          ? "Penyelenggara baru didaftarkan dan menunggu verifikasi OJK sebelum tampil di rekomendasi."
+          : "Penyelenggara baru berhasil ditambahkan.",
       data: hasil,
     };
   } catch {

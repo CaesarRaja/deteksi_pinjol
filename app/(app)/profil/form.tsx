@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { simpanProfilAction } from "@/lib/actions/profil";
+import { hitungCicilanBulanan } from "@/lib/logic";
 import { Card, Field, SectionTitle, inputClass } from "@/components/ui";
 import { formatRupiah } from "@/lib/format";
 import type { ProfilPinjaman, ProfilRisiko } from "@/lib/types";
@@ -17,9 +18,11 @@ const defaultProfil = {
 export function ProfilForm({
   terverifikasi,
   awal,
+  acuan,
 }: {
   terverifikasi: boolean;
   awal: ProfilPinjaman | null;
+  acuan: { nama: string; bunga: number; biaya: number } | null;
 }) {
   const [form, setForm] = useState(
     awal
@@ -42,8 +45,13 @@ export function ProfilForm({
   const jumlah = angka(form.jumlahPinjaman);
   const tenor = angka(form.tenor);
   const sisa = penghasilan - pengeluaran;
-  const rasio = penghasilan > 0 ? Math.round((jumlah / penghasilan) * 100) : 0;
-  const cicilan = tenor > 0 ? Math.round(jumlah / tenor) : 0;
+  const cicilan = acuan
+    ? hitungCicilanBulanan(acuan, jumlah, tenor)
+    : tenor > 0
+      ? Math.round(jumlah / tenor)
+      : 0;
+  const rasio =
+    penghasilan > 0 ? Math.round((cicilan / penghasilan) * 100) : 0;
 
   const errors = {
     penghasilan:
@@ -256,7 +264,7 @@ export function ProfilForm({
           <div className="flex flex-col gap-2.5">
             {[
               { l: "Sisa penghasilan", v: formatRupiah(sisa), ok: sisa > 0 },
-              { l: "Rasio pinjaman / penghasilan", v: `${rasio}%`, ok: rasio <= 30 },
+              { l: "Rasio cicilan / penghasilan", v: `${rasio}%`, ok: rasio <= 30 },
               {
                 l: "Estimasi cicilan / bulan",
                 v: formatRupiah(cicilan),
@@ -281,6 +289,13 @@ export function ProfilForm({
           <p className="text-[11px] text-on-surface-variant mt-3 leading-relaxed">
             Sistem merekomendasikan cicilan maksimal 30% dari penghasilan bulanan sesuai
             prinsip kemampuan bayar.
+            {acuan && (
+              <>
+                {" "}
+                Estimasi memakai produk unggulan {acuan.nama} (bunga{" "}
+                {acuan.bunga}% per tahun, biaya {formatRupiah(acuan.biaya)}).
+              </>
+            )}
           </p>
         </Card>
       </div>

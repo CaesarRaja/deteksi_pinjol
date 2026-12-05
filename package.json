@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --test tests",
     "db:schema": "node --env-file=.env.local scripts/schema.mjs",
     "db:seed": "node --env-file=.env.local scripts/seed.mjs",
     "db:setup": "npm run db:schema && npm run db:seed"

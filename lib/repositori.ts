@@ -41,7 +41,7 @@ type BarisPenyelenggara = {
   nama: string;
   nama_aplikasi: string;
   nomor_izin: string;
-  status_legal: "Legal" | "Ilegal";
+  status_legal: Penyelenggara["statusLegal"];
   id_pemilik: number | null;
 };
 
@@ -238,7 +238,7 @@ export async function simpanPenyelenggara(input: {
   nama: string;
   namaAplikasi: string;
   nomorIzin: string;
-  statusLegal: "Legal" | "Ilegal";
+  statusLegal: Penyelenggara["statusLegal"];
   idPemilik?: string | null;
 }): Promise<Penyelenggara> {
   if (input.idPenyelenggara) {
@@ -275,7 +275,7 @@ export async function simpanPenyelenggara(input: {
 
 export async function ubahStatusPenyelenggara(
   id: string,
-  status: "Legal" | "Ilegal",
+  status: Penyelenggara["statusLegal"],
 ): Promise<boolean> {
   const hasil = await execute(
     "UPDATE penyelenggara SET status_legal = ? WHERE id_penyelenggara = ?",

@@ -20,7 +20,7 @@ type FormState = {
   nama: string;
   namaAplikasi: string;
   nomorIzin: string;
-  statusLegal: "Legal" | "Ilegal";
+  statusLegal: Penyelenggara["statusLegal"];
 };
 
 const kosong: FormState = {
@@ -44,6 +44,11 @@ export function PenyelenggaraManager({
   const [prosesId, setProsesId] = useState<string | null>(null);
 
   const mengedit = Boolean(form.id);
+  const jumlahLegal = data.filter((p) => p.statusLegal === "Legal").length;
+  const jumlahDicabut = data.filter((p) => p.statusLegal === "Ilegal").length;
+  const jumlahMenunggu = data.filter(
+    (p) => p.statusLegal === "Menunggu Verifikasi",
+  ).length;
 
   function pilih(p: Penyelenggara) {
     setForm({
@@ -82,6 +87,12 @@ export function PenyelenggaraManager({
       setPesan({ ok: hasil.ok, teks: hasil.pesan });
       setProsesId(null);
     });
+  }
+
+  function labelStatus(status: Penyelenggara["statusLegal"]): string {
+    if (status === "Legal") return "Cabut Izin";
+    if (status === "Menunggu Verifikasi") return "Setujui";
+    return "Aktifkan";
   }
 
   return (
@@ -131,18 +142,21 @@ export function PenyelenggaraManager({
                   onChange={(e) =>
                     setForm({
                       ...form,
-                      statusLegal: e.target.value as "Legal" | "Ilegal",
+                      statusLegal: e.target.value as Penyelenggara["statusLegal"],
                     })
                   }
                 >
                   <option value="Legal">Berizin OJK</option>
+                  <option value="Menunggu Verifikasi">
+                    Menunggu Verifikasi
+                  </option>
                   <option value="Ilegal">Izin Dicabut</option>
                 </select>
               </div>
             ) : (
               <p className="text-[11px] text-on-surface-variant rounded-lg bg-surface-container-low px-3 py-2">
-                Status izin hanya dapat diubah oleh OJK. Data baru otomatis
-                berstatus Legal.
+                Status izin hanya dapat diubah oleh OJK. Data baru berstatus
+                Menunggu Verifikasi sampai disetujui OJK.
               </p>
             )}
             <div className="flex gap-2">
@@ -196,8 +210,8 @@ export function PenyelenggaraManager({
               </h3>
             </div>
             <span className="text-[10px] text-on-surface-variant bg-surface-container-low px-2.5 py-1.5 rounded-full">
-              {data.filter((p) => p.statusLegal === "Legal").length} legal •{" "}
-              {data.filter((p) => p.statusLegal === "Ilegal").length} dicabut
+              {jumlahLegal} legal • {jumlahDicabut} dicabut
+              {jumlahMenunggu > 0 && <> • {jumlahMenunggu} menunggu</>}
             </span>
           </div>
           {data.length === 0 ? (
@@ -263,11 +277,13 @@ export function PenyelenggaraManager({
                               }`}
                             >
                               <span className="material-symbols-outlined text-[13px]">
-                                {p.statusLegal === "Legal" ? "block" : "restart_alt"}
+                                {p.statusLegal === "Legal"
+                                  ? "block"
+                                  : p.statusLegal === "Menunggu Verifikasi"
+                                    ? "verified"
+                                    : "restart_alt"}
                               </span>
-                              {p.statusLegal === "Legal"
-                                ? "Cabut Izin"
-                                : "Aktifkan"}
+                              {labelStatus(p.statusLegal)}
                             </button>
                           )}
                         </div>

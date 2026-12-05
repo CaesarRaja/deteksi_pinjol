@@ -20,12 +20,22 @@ export type HasilVerifikasiHitung = {
   idPenyelenggara: string | null;
 };
 
+function normalisasiTeks(value: string): string {
+  return value.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+/**
+ * Mencocokkan nama penyelenggara, nama aplikasi, atau nomor izin.
+ * Arah pencocokan hanya dari data resmi ke input pengguna sehingga input
+ * seperti "bukan Kredit Mega" tidak lagi salah dianggap sebagai Kredit Mega.
+ */
 function cocokPenyelenggara(p: Penyelenggara, query: string): boolean {
   if (!query) return false;
+  const nomorIzin = normalisasiTeks(p.nomorIzin);
   return (
-    p.nama.toLowerCase().includes(query) ||
-    p.namaAplikasi.toLowerCase().includes(query) ||
-    query.includes(p.namaAplikasi.toLowerCase())
+    normalisasiTeks(p.nama).includes(query) ||
+    normalisasiTeks(p.namaAplikasi).includes(query) ||
+    (nomorIzin.length > 0 && query.includes(nomorIzin))
   );
 }
 
@@ -36,7 +46,7 @@ export function hitungVerifikasi(
   penyelenggara: Penyelenggara[],
   daftarIzinDiperbolehkan: string[],
 ): HasilVerifikasiHitung {
-  const query = namaDimasukkan.trim().toLowerCase();
+  const query = normalisasiTeks(namaDimasukkan);
   const ditemukan = penyelenggara.find((p) => cocokPenyelenggara(p, query));
 
   let statusLegal: StatusLegal;
@@ -44,6 +54,8 @@ export function hitungVerifikasi(
     statusLegal = "Tidak Terdaftar";
   } else if (ditemukan.statusLegal === "Ilegal") {
     statusLegal = "Ilegal"; // izin dicabut (UC-09)
+  } else if (ditemukan.statusLegal === "Menunggu Verifikasi") {
+    statusLegal = "Menunggu Verifikasi"; // belum disetujui OJK
   } else {
     statusLegal = "Legal";
   }
@@ -63,6 +75,9 @@ export function hitungVerifikasi(
   } else if (statusLegal === "Ilegal") {
     peringatan =
       "PERINGATAN: izin penyelenggara ini telah dicabut OJK. Jangan memberikan data pribadi atau mengajukan pinjaman ke aplikasi ini.";
+  } else if (statusLegal === "Menunggu Verifikasi") {
+    peringatan =
+      "HATI-HATI: penyelenggara terdaftar, tetapi status izinnya belum diverifikasi OJK. Jangan memberikan data pribadi atau mengajukan pinjaman sampai izinnya disetujui.";
   } else {
     peringatan =
       "PERINGATAN: penyelenggara tidak ditemukan dalam daftar resmi OJK. Jangan memberikan data pribadi kepada aplikasi ini.";
@@ -99,6 +114,23 @@ export function bobotUntukProfil(
   const total = disesuaikan.reduce((s, k) => s + k.bobot, 0);
   if (total <= 0) return kriteria;
   return disesuaikan.map((k) => ({ ...k, bobot: (k.bobot / total) * 100 }));
+}
+
+/**
+ * Estimasi cicilan bulanan dengan bunga flat per tahun dan biaya awal
+ * yang disebar ke seluruh tenor. Dipakai bersama oleh rekomendasi, beranda,
+ * dan pratinjau profil agar angkanya konsisten.
+ */
+export function hitungCicilanBulanan(
+  produk: Pick<ProdukPinjaman, "bunga" | "biaya">,
+  jumlahPinjaman: number,
+  tenor: number,
+): number {
+  const bulan = Math.max(Math.trunc(tenor), 1);
+  const pokok = Math.max(jumlahPinjaman, 0);
+  const bungaTotal = pokok * (Math.max(produk.bunga, 0) / 100) * (bulan / 12);
+  const biaya = Math.max(produk.biaya, 0);
+  return Math.round((pokok + bungaTotal + biaya) / bulan);
 }
 
 /**
@@ -161,9 +193,10 @@ export function hitungRekomendasi(
 
     // Kemampuan bayar: sisa penghasilan dan cicilan <= 30% penghasilan.
     const sisa = profil.penghasilan - profil.pengeluaran;
-    const cicilan = Math.round(
-      (item.biaya + profil.jumlahPinjaman * (item.bunga / 100)) /
-        Math.max(profil.tenor, 1),
+    const cicilan = hitungCicilanBulanan(
+      item,
+      profil.jumlahPinjaman,
+      profil.tenor,
     );
     const cocok =
       sisa > 0 &&

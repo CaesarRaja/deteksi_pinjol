@@ -133,3 +133,39 @@ body {
 .tabular-nums { font-variant-numeric: tabular-nums; }
 ::-webkit-scrollbar { display: none; }
 * { scrollbar-width: none; }
+
+/* Ekspor PDF melalui dialog cetak: hilangkan elemen aplikasi dan rapikan tabel. */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print\:hidden {
+    display: none !important;
+  }
+
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+
+  table {
+    page-break-inside: auto;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+}

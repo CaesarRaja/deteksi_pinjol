@@ -122,7 +122,11 @@ export default async function LegalitasPage() {
                     </div>
                     <span
                       className={`text-[10px] font-semibold shrink-0 ${
-                        v.statusLegal === "Legal" ? "text-on-tertiary-container" : "text-error"
+                        v.statusLegal === "Legal"
+                          ? "text-on-tertiary-container"
+                          : v.statusLegal === "Menunggu Verifikasi"
+                            ? "text-secondary"
+                            : "text-error"
                       }`}
                     >
                       {v.statusLegal}

@@ -1,7 +1,16 @@
 // Domain types derived from the PRD class diagram (11 classes).
 
 export type StatusVerifikasi = "Belum Terverifikasi" | "Terverifikasi";
-export type StatusLegal = "Legal" | "Ilegal" | "Tidak Terdaftar";
+export type StatusLegal =
+  | "Legal"
+  | "Ilegal"
+  | "Tidak Terdaftar"
+  | "Menunggu Verifikasi";
+/** Status izin yang boleh dimiliki data penyelenggara. */
+export type StatusLegalPenyelenggara =
+  | "Legal"
+  | "Ilegal"
+  | "Menunggu Verifikasi";
 export type ProfilRisiko = "Rendah" | "Sedang" | "Tinggi";
 export type Peran = "Pengguna" | "Penyelenggara" | "OJK";
 
@@ -28,7 +37,7 @@ export interface Penyelenggara {
   nama: string;
   namaAplikasi: string;
   nomorIzin: string;
-  statusLegal: "Legal" | "Ilegal";
+  statusLegal: StatusLegalPenyelenggara;
   /** Akun peran Penyelenggara pemilik data ini (null untuk data milik OJK). */
   idPemilik?: string | null;
 }

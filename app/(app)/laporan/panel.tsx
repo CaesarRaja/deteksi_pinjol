@@ -12,6 +12,35 @@ import type {
   Pengguna,
 } from "@/lib/types";
 
+const escXml = (value: unknown): string =>
+  String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+
+function sel(v: string | number): string {
+  const tipe = typeof v === "number" ? "Number" : "String";
+  return `<Cell><Data ss:Type="${tipe}">${escXml(v)}</Data></Cell>`;
+}
+
+function lembarExcel(
+  nama: string,
+  header: string[],
+  rows: (string | number)[][],
+): string {
+  if (rows.length === 0) return "";
+  return `<Worksheet ss:Name="${escXml(nama)}"><Table><Row>${header
+    .map(
+      (h) =>
+        `<Cell ss:StyleID="header"><Data ss:Type="String">${escXml(h)}</Data></Cell>`,
+    )
+    .join("")}</Row>${rows
+    .map((row) => `<Row>${row.map(sel).join("")}</Row>`)
+    .join("")}</Table></Worksheet>`;
+}
+
 export function LaporanPanel({
   verifikasi,
   rekomendasi,
@@ -51,6 +80,78 @@ export function LaporanPanel({
     });
   }
 
+  function unduhExcel() {
+    const barisVerifikasi = verif.map((v, i) => [
+      i + 1,
+      v.idRiwayat,
+      v.tanggal,
+      v.namaAplikasi,
+      v.statusLegal,
+      v.izinMencurigakan.join(", ") || "—",
+      v.peringatan,
+    ]);
+    const barisRekomendasi = rekom.flatMap((r) =>
+      r.items.map((it) => [
+        it.peringkat,
+        r.idRiwayat,
+        r.tanggal,
+        it.namaProduk,
+        it.namaPenyelenggara,
+        it.nilaiAkhir,
+        r.jumlahPinjaman,
+        it.alasan,
+      ]),
+    );
+
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles>
+  <Style ss:ID="header"><Font ss:Bold="1"/><Interior ss:Color="#DCE1FF" ss:Pattern="Solid"/></Style>
+ </Styles>
+ ${lembarExcel(
+   "Verifikasi",
+   [
+     "No",
+     "ID Riwayat",
+     "Tanggal",
+     "Nama Aplikasi",
+     "Status",
+     "Izin Mencurigakan",
+     "Peringatan",
+   ],
+   barisVerifikasi,
+ )}
+ ${lembarExcel(
+   "Rekomendasi",
+   [
+     "Peringkat",
+     "ID Riwayat",
+     "Tanggal",
+     "Produk",
+     "Penyelenggara",
+     "Nilai Akhir",
+     "Jumlah Pinjaman",
+     "Alasan",
+   ],
+   barisRekomendasi,
+ )}
+</Workbook>`;
+
+    const blob = new Blob([xml], {
+      type: "application/vnd.ms-excel;charset=utf-8;",
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `laporan-pinjollegal-${pengguna.idPengguna}-${awal || "awal"}_${akhir || "akhir"}.xls`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   function ekspor() {
     if (kosong) return;
     catat();
@@ -60,55 +161,60 @@ export function LaporanPanel({
       return;
     }
 
-    const rows: string[] = [];
-    const esc = (v: string | number) => `"${String(v).replace(/"/g, '""')}"`;
-    rows.push(
-      ["Laporan", "ID Riwayat", "Tanggal", "Nama", "Status/Peringkat", "Nilai Akhir", "Keterangan"]
-        .map(esc)
-        .join(","),
-    );
-    verif.forEach((v) =>
-      rows.push(
-        [
-          esc("Verifikasi"),
-          esc(v.idRiwayat),
-          esc(v.tanggal),
-          esc(v.namaAplikasi),
-          esc(v.statusLegal),
-          esc(""),
-          esc(v.peringatan),
-        ].join(","),
-      ),
-    );
-    rekom.forEach((r) =>
-      r.items.forEach((it) =>
-        rows.push(
-          [
-            esc("Rekomendasi"),
-            esc(r.idRiwayat),
-            esc(r.tanggal),
-            esc(it.namaProduk),
-            esc(it.peringkat),
-            esc(it.nilaiAkhir),
-            esc(it.alasan),
-          ].join(","),
-        ),
-      ),
-    );
-    const blob = new Blob(["\uFEFF" + rows.join("\n")], {
-      type: "text/csv;charset=utf-8;",
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = `laporan-pinjollegal-${pengguna.idPengguna}-${Date.now()}.csv`;
-    a.click();
-    URL.revokeObjectURL(url);
+    unduhExcel();
   }
+
+  const statusUrutan = [
+    "Legal",
+    "Menunggu Verifikasi",
+    "Ilegal",
+    "Tidak Terdaftar",
+  ] as const;
+  const statusData = statusUrutan
+    .map((status) => ({
+      status,
+      jumlah: verif.filter((v) => v.statusLegal === status).length,
+    }))
+    .filter((x) => x.jumlah > 0);
+  const maxStatus = Math.max(1, ...statusData.map((x) => x.jumlah));
+
+  const skorProduk = new Map<
+    string,
+    { nama: string; total: number; jumlah: number }
+  >();
+  rekom.forEach((r) =>
+    r.items.slice(0, 5).forEach((it) => {
+      const data = skorProduk.get(it.idProduk) ?? {
+        nama: it.namaProduk,
+        total: 0,
+        jumlah: 0,
+      };
+      data.total += it.nilaiAkhir;
+      data.jumlah += 1;
+      skorProduk.set(it.idProduk, data);
+    }),
+  );
+  const produkData = [...skorProduk.values()]
+    .map((x) => ({ nama: x.nama, rata: x.total / x.jumlah }))
+    .sort((a, b) => b.rata - a.rata)
+    .slice(0, 5);
+  const maxProduk = Math.max(1, ...produkData.map((x) => x.rata));
 
   return (
     <>
-      <Card className="p-5 mb-5">
+      <div className="hidden print:block mb-4 border-b border-outline-variant pb-3">
+        <h1 className="font-display text-xl font-bold text-primary">
+          Laporan Verifikasi &amp; Rekomendasi Pinjaman Online
+        </h1>
+        <p className="text-xs text-on-surface-variant mt-1">
+          PinjolLegal • {pengguna.nama} (ID {pengguna.idPengguna})
+        </p>
+        <p className="text-xs text-on-surface-variant">
+          Periode: {awal || "awal"} s/d {akhir || "akhir"} • Filter: {filter}
+        </p>
+      </div>
+
+      <Card className="p-5 mb-5 print:hidden">
         <SectionTitle
           label="Periode & Filter"
           title="Buat Laporan"
@@ -172,6 +278,75 @@ export function LaporanPanel({
         </div>
       </Card>
 
+      {!kosong && (
+        <Card className="p-5 mb-5">
+          <SectionTitle
+            label="Visualisasi"
+            title="Ringkasan Laporan"
+            icon="bar_chart"
+          />
+          <div className="grid md:grid-cols-2 gap-6">
+            {verif.length > 0 && (
+              <div>
+                <p className="text-[11px] font-semibold text-primary mb-2">
+                  Hasil Verifikasi per Status
+                </p>
+                <div className="flex flex-col gap-2">
+                  {statusData.map((s) => (
+                    <div key={s.status} className="flex items-center gap-2">
+                      <span className="w-32 shrink-0 text-[10px] text-on-surface-variant truncate">
+                        {s.status}
+                      </span>
+                      <div className="flex-1 h-3 rounded-full bg-surface-container-high overflow-hidden">
+                        <div
+                          className={`h-full rounded-full ${
+                            s.status === "Legal"
+                              ? "bg-on-tertiary-container"
+                              : s.status === "Menunggu Verifikasi"
+                                ? "bg-secondary"
+                                : "bg-error"
+                          }`}
+                          style={{ width: `${(s.jumlah / maxStatus) * 100}%` }}
+                        />
+                      </div>
+                      <span className="w-6 text-right text-[11px] tabular-nums">
+                        {s.jumlah}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {rekom.length > 0 && (
+              <div>
+                <p className="text-[11px] font-semibold text-primary mb-2">
+                  Rata-rata Nilai Akhir Produk (Top 5)
+                </p>
+                <div className="flex flex-col gap-2">
+                  {produkData.map((p) => (
+                    <div key={p.nama} className="flex items-center gap-2">
+                      <span className="w-32 shrink-0 text-[10px] text-on-surface-variant truncate">
+                        {p.nama}
+                      </span>
+                      <div className="flex-1 h-3 rounded-full bg-surface-container-high overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-secondary"
+                          style={{ width: `${(p.rata / maxProduk) * 100}%` }}
+                        />
+                      </div>
+                      <span className="w-10 text-right text-[10px] tabular-nums">
+                        {p.rata.toFixed(1)}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </Card>
+      )}
+
       {kosong ? (
         <Card>
           <EmptyState
@@ -198,7 +373,7 @@ export function LaporanPanel({
                     {verif.length} baris
                   </span>
                 </div>
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto print:overflow-visible">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-surface-container-low text-[10px] uppercase tracking-wide text-on-surface-variant">
                       <tr>
@@ -225,7 +400,9 @@ export function LaporanPanel({
                             className={`px-3 py-2 font-semibold ${
                               v.statusLegal === "Legal"
                                 ? "text-on-tertiary-container"
-                                : "text-error"
+                                : v.statusLegal === "Menunggu Verifikasi"
+                                  ? "text-secondary"
+                                  : "text-error"
                             }`}
                           >
                             {v.statusLegal}
@@ -260,7 +437,7 @@ export function LaporanPanel({
                     {rekom.length} permintaan
                   </span>
                 </div>
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto print:overflow-visible">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-surface-container-low text-[10px] uppercase tracking-wide text-on-surface-variant">
                       <tr>
