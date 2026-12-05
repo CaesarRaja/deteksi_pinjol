@@ -39,14 +39,17 @@ memberi rekomendasi produk pinjaman legal berizin OJK dengan metode SAW.
 
 ## Akun demo
 
-| Peran          | Email                     | Kata sandi       |
-| -------------- | ------------------------- | ---------------- |
-| Pengguna       | `pengguna@demo.com`       | `Pengguna123`    |
-| Penyelenggara  | `penyelenggara@demo.com`  | `Penyelenggara123` |
-| OJK / Admin    | `ojk@demo.com`            | `Ojk123`         |
+| Peran               | Email                     | Kata sandi         |
+| ------------------- | ------------------------- | ------------------ |
+| Pengguna            | `pengguna@demo.com`       | `Pengguna123`      |
+| Pengguna baru       | `pengguna.baru@demo.com`  | `PenggunaBaru123`  |
+| Penyelenggara       | `penyelenggara@demo.com`  | `Penyelenggara123` |
+| OJK / Admin         | `ojk@demo.com`            | `Ojk123`           |
 
-Akun Pengguna dibuat belum terverifikasi. Selesaikan **Verifikasi Identitas**
-(UC-01) untuk membuka profil, cek legalitas, dan rekomendasi.
+`pengguna@demo.com` sudah terverifikasi dan dilengkapi profil, riwayat
+verifikasi, riwayat rekomendasi, serta riwayat laporan sehingga semua fitur
+Pengguna bisa langsung diuji. Gunakan `pengguna.baru@demo.com` untuk menguji
+alur **Verifikasi Identitas** (UC-01) dari awal.
 
 ## Peran & hak akses
 

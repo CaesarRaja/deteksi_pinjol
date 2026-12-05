@@ -6,6 +6,14 @@
       "noPonsel": "081234567890",
       "kataSandi": "Pengguna123",
       "peran": "Pengguna",
+      "statusVerifikasi": "Terverifikasi"
+    },
+    {
+      "nama": "Nadia Putri Lestari",
+      "email": "pengguna.baru@demo.com",
+      "noPonsel": "081298765432",
+      "kataSandi": "PenggunaBaru123",
+      "peran": "Pengguna",
       "statusVerifikasi": "Belum Terverifikasi"
     },
     {
@@ -68,6 +76,14 @@
       "namaAplikasi": "FinansialRakyat",
       "nomorIzin": "POJK 14/2022/KMK-019",
       "statusLegal": "Ilegal"
+    },
+    {
+      "idPenyelenggara": "10007",
+      "nama": "PT Andalan Digital Sejahtera",
+      "namaAplikasi": "AndalanDana",
+      "nomorIzin": "POJK 20/2024/KMK-007",
+      "statusLegal": "Menunggu Verifikasi",
+      "pemilikEmail": "penyelenggara@demo.com"
     }
   ],
   "produk": [
@@ -124,6 +140,15 @@
       "biaya": 0,
       "tenorMaks": 24,
       "plafon": 100000000
+    },
+    {
+      "idProduk": "20007",
+      "idPenyelenggara": "10007",
+      "namaProduk": "AndalanDana Kilat",
+      "bunga": 14,
+      "biaya": 20000,
+      "tenorMaks": 9,
+      "plafon": 15000000
     }
   ],
   "kriteria": [
@@ -214,6 +239,414 @@
         "Jika mengalami penagihan tidak wajar, simpan bukti dan laporkan ke OJK melalui kanal resmi.",
         "Pinjol ilegal tidak memiliki mekanisme pengaduan resmi, sehingga perlindungan hukum bagi konsumen menjadi sangat terbatas."
       ]
+    }
+  ],
+  "profilPinjaman": [
+    {
+      "emailPengguna": "pengguna@demo.com",
+      "penghasilan": 8500000,
+      "pengeluaran": 4200000,
+      "jumlahPinjaman": 10000000,
+      "tenor": 12,
+      "profilRisiko": "Sedang"
+    }
+  ],
+  "riwayatVerifikasi": [
+    {
+      "idRiwayat": "90001",
+      "emailPengguna": "pengguna@demo.com",
+      "hariLalu": 1,
+      "namaAplikasi": "Kredit Mega",
+      "statusLegal": "Legal",
+      "izinMencurigakan": [],
+      "peringatan": "Penyelenggara terdaftar dan berizin aktif OJK.",
+      "idPenyelenggara": "10001"
+    },
+    {
+      "idRiwayat": "90002",
+      "emailPengguna": "pengguna@demo.com",
+      "hariLalu": 4,
+      "namaAplikasi": "DanaCepat",
+      "statusLegal": "Legal",
+      "izinMencurigakan": [],
+      "peringatan": "Penyelenggara terdaftar dan berizin aktif OJK.",
+      "idPenyelenggara": "10002"
+    },
+    {
+      "idRiwayat": "90003",
+      "emailPengguna": "pengguna@demo.com",
+      "hariLalu": 9,
+      "namaAplikasi": "PinjamanAman",
+      "statusLegal": "Legal",
+      "izinMencurigakan": [],
+      "peringatan": "Penyelenggara terdaftar dan berizin aktif OJK.",
+      "idPenyelenggara": "10003"
+    },
+    {
+      "idRiwayat": "90004",
+      "emailPengguna": "pengguna@demo.com",
+      "hariLalu": 16,
+      "namaAplikasi": "FinansialRakyat",
+      "statusLegal": "Ilegal",
+      "izinMencurigakan": ["READ_SMS", "READ_CONTACTS", "READ_CALL_LOG"],
+      "peringatan": "Izin penyelenggara telah dicabut OJK. Jangan gunakan aplikasi ini dan segera laporkan.",
+      "idPenyelenggara": "10006"
+    },
+    {
+      "idRiwayat": "90005",
+      "emailPengguna": "pengguna@demo.com",
+      "hariLalu": 24,
+      "namaAplikasi": "Pinjol Kilat Tanpa Izin",
+      "statusLegal": "Tidak Terdaftar",
+      "izinMencurigakan": ["READ_SMS", "RECEIVE_SMS", "READ_CONTACTS"],
+      "peringatan": "Aplikasi tidak terdaftar di OJK dan meminta izin berbahaya. Berpotensi penipuan.",
+      "idPenyelenggara": null
+    },
+    {
+      "idRiwayat": "90006",
+      "emailPengguna": "pengguna@demo.com",
+      "hariLalu": 33,
+      "namaAplikasi": "AndalanDana",
+      "statusLegal": "Menunggu Verifikasi",
+      "izinMencurigakan": [],
+      "peringatan": "Penyelenggara baru terdaftar dan masih menunggu verifikasi izin OJK.",
+      "idPenyelenggara": "10007"
+    },
+    {
+      "idRiwayat": "90007",
+      "emailPengguna": "pengguna@demo.com",
+      "hariLalu": 47,
+      "namaAplikasi": "SolusiKita",
+      "statusLegal": "Legal",
+      "izinMencurigakan": [],
+      "peringatan": "Penyelenggara terdaftar dan berizin aktif OJK.",
+      "idPenyelenggara": "10004"
+    },
+    {
+      "idRiwayat": "90008",
+      "emailPengguna": "pengguna@demo.com",
+      "hariLalu": 62,
+      "namaAplikasi": "TunaiKilat",
+      "statusLegal": "Legal",
+      "izinMencurigakan": [],
+      "peringatan": "Penyelenggara terdaftar dan berizin aktif OJK.",
+      "idPenyelenggara": "10005"
+    },
+    {
+      "idRiwayat": "90009",
+      "emailPengguna": "pengguna@demo.com",
+      "hariLalu": 88,
+      "namaAplikasi": "Pinjol Abadi Jaya",
+      "statusLegal": "Tidak Terdaftar",
+      "izinMencurigakan": ["READ_EXTERNAL_STORAGE", "WRITE_EXTERNAL_STORAGE", "READ_SMS"],
+      "peringatan": "Aplikasi tidak terdaftar di OJK dan meminta akses galeri serta SMS.",
+      "idPenyelenggara": null
+    }
+  ],
+  "riwayatRekomendasi": [
+    {
+      "idRiwayat": "90011",
+      "emailPengguna": "pengguna@demo.com",
+      "hariLalu": 2,
+      "jumlahPinjaman": 10000000,
+      "tenor": 12,
+      "profilRisiko": "Sedang",
+      "items": [
+        {
+          "idProduk": "20001",
+          "peringkat": 1,
+          "nilaiAkhir": 88.5,
+          "alasan": "Bunga 12% dan biaya Rp25.000 paling seimbang untuk tenor 12 bulan.",
+          "cocok": true
+        },
+        {
+          "idProduk": "20003",
+          "peringkat": 2,
+          "nilaiAkhir": 84.2,
+          "alasan": "Bunga 9% dan plafon tinggi, cocok untuk pinjaman Rp10 juta.",
+          "cocok": true
+        },
+        {
+          "idProduk": "20002",
+          "peringkat": 3,
+          "nilaiAkhir": 79.6,
+          "alasan": "Tenor maksimal 6 bulan membuat cicilan bulanan lebih besar.",
+          "cocok": false
+        },
+        {
+          "idProduk": "20005",
+          "peringkat": 4,
+          "nilaiAkhir": 74.1,
+          "alasan": "Bunga 15% dengan biaya Rp35.000 masih dalam batas kemampuan bayar.",
+          "cocok": true
+        },
+        {
+          "idProduk": "20004",
+          "peringkat": 5,
+          "nilaiAkhir": 68.9,
+          "alasan": "Tenor maksimal 3 bulan membuat cicilan terlalu tinggi.",
+          "cocok": false
+        }
+      ]
+    },
+    {
+      "idRiwayat": "90012",
+      "emailPengguna": "pengguna@demo.com",
+      "hariLalu": 20,
+      "jumlahPinjaman": 5000000,
+      "tenor": 6,
+      "profilRisiko": "Tinggi",
+      "items": [
+        {
+          "idProduk": "20004",
+          "peringkat": 1,
+          "nilaiAkhir": 90.1,
+          "alasan": "Tanpa biaya admin dan tenor pendek sesuai profil agresif.",
+          "cocok": true
+        },
+        {
+          "idProduk": "20002",
+          "peringkat": 2,
+          "nilaiAkhir": 85.4,
+          "alasan": "Tenor 6 bulan sesuai kebutuhan dengan bunga 18%.",
+          "cocok": true
+        },
+        {
+          "idProduk": "20001",
+          "peringkat": 3,
+          "nilaiAkhir": 81.2,
+          "alasan": "Bunga kompetitif namun tenor 12 bulan melebihi kebutuhan.",
+          "cocok": false
+        },
+        {
+          "idProduk": "20005",
+          "peringkat": 4,
+          "nilaiAkhir": 77.8,
+          "alasan": "Bunga 15% dengan biaya tetap Rp35.000.",
+          "cocok": true
+        },
+        {
+          "idProduk": "20003",
+          "peringkat": 5,
+          "nilaiAkhir": 72.5,
+          "alasan": "Plafon besar tidak diperlukan untuk pinjaman Rp5 juta.",
+          "cocok": false
+        }
+      ]
+    },
+    {
+      "idRiwayat": "90013",
+      "emailPengguna": "pengguna@demo.com",
+      "hariLalu": 55,
+      "jumlahPinjaman": 25000000,
+      "tenor": 18,
+      "profilRisiko": "Rendah",
+      "items": [
+        {
+          "idProduk": "20003",
+          "peringkat": 1,
+          "nilaiAkhir": 92.3,
+          "alasan": "Bunga 9% dan tenor hingga 18 bulan paling aman untuk profil konservatif.",
+          "cocok": true
+        },
+        {
+          "idProduk": "20001",
+          "peringkat": 2,
+          "nilaiAkhir": 86.7,
+          "alasan": "Bunga 12% dengan biaya rendah dan plafon memadai.",
+          "cocok": true
+        },
+        {
+          "idProduk": "20005",
+          "peringkat": 3,
+          "nilaiAkhir": 80.4,
+          "alasan": "Bunga 15% masih dapat diterima untuk tenor 12 bulan.",
+          "cocok": true
+        },
+        {
+          "idProduk": "20002",
+          "peringkat": 4,
+          "nilaiAkhir": 75.9,
+          "alasan": "Tenor maksimal 6 bulan tidak sesuai kebutuhan 18 bulan.",
+          "cocok": false
+        },
+        {
+          "idProduk": "20004",
+          "peringkat": 5,
+          "nilaiAkhir": 69.2,
+          "alasan": "Plafon Rp5 juta tidak mencukupi kebutuhan pinjaman.",
+          "cocok": false
+        }
+      ]
+    }
+  ],
+  "auditLog": [
+    {
+      "idAudit": "91001",
+      "emailAktor": "pengguna@demo.com",
+      "hariLalu": 90,
+      "jam": "08:15:00",
+      "aksi": "daftar",
+      "entitas": "pengguna",
+      "idEntitas": "1",
+      "detail": { "peran": "Pengguna" }
+    },
+    {
+      "idAudit": "91002",
+      "emailAktor": "pengguna@demo.com",
+      "hariLalu": 89,
+      "jam": "09:02:00",
+      "aksi": "verifikasi_identitas",
+      "entitas": "pengguna",
+      "idEntitas": "1",
+      "detail": null
+    },
+    {
+      "idAudit": "91003",
+      "emailAktor": "pengguna@demo.com",
+      "hariLalu": 88,
+      "jam": "10:30:00",
+      "aksi": "simpan_profil",
+      "entitas": "profil_pinjaman",
+      "idEntitas": "1",
+      "detail": {
+        "penghasilan": 8500000,
+        "pengeluaran": 4200000,
+        "jumlahPinjaman": 10000000,
+        "tenor": 12,
+        "profilRisiko": "Sedang"
+      }
+    },
+    {
+      "idAudit": "91004",
+      "emailAktor": "pengguna@demo.com",
+      "hariLalu": 62,
+      "jam": "13:45:00",
+      "aksi": "verifikasi_legalitas",
+      "entitas": "hasil_verifikasi",
+      "idEntitas": "90008",
+      "detail": { "statusLegal": "Legal", "nama": "TunaiKilat" }
+    },
+    {
+      "idAudit": "91005",
+      "emailAktor": "pengguna@demo.com",
+      "hariLalu": 55,
+      "jam": "14:10:00",
+      "aksi": "minta_rekomendasi",
+      "entitas": "hasil_rekomendasi",
+      "idEntitas": "90013",
+      "detail": { "jumlahProduk": 5, "profilRisiko": "Rendah" }
+    },
+    {
+      "idAudit": "91006",
+      "emailAktor": "pengguna@demo.com",
+      "hariLalu": 33,
+      "jam": "11:20:00",
+      "aksi": "verifikasi_legalitas",
+      "entitas": "hasil_verifikasi",
+      "idEntitas": "90006",
+      "detail": { "statusLegal": "Menunggu Verifikasi", "nama": "AndalanDana" }
+    },
+    {
+      "idAudit": "91007",
+      "emailAktor": "penyelenggara@demo.com",
+      "hariLalu": 30,
+      "jam": "09:40:00",
+      "aksi": "tambah_penyelenggara",
+      "entitas": "penyelenggara",
+      "idEntitas": "10007",
+      "detail": {
+        "nama": "PT Andalan Digital Sejahtera",
+        "nomorIzin": "POJK 20/2024/KMK-007",
+        "statusLegal": "Menunggu Verifikasi"
+      }
+    },
+    {
+      "idAudit": "91008",
+      "emailAktor": "penyelenggara@demo.com",
+      "hariLalu": 29,
+      "jam": "10:05:00",
+      "aksi": "tambah_produk",
+      "entitas": "produk_pinjaman",
+      "idEntitas": "20007",
+      "detail": { "nama": "AndalanDana Kilat", "idPenyelenggara": "10007" }
+    },
+    {
+      "idAudit": "91009",
+      "emailAktor": "ojk@demo.com",
+      "hariLalu": 20,
+      "jam": "15:30:00",
+      "aksi": "perbarui_kriteria",
+      "entitas": "kriteria",
+      "idEntitas": null,
+      "detail": { "jumlahKriteria": 4 }
+    },
+    {
+      "idAudit": "91010",
+      "emailAktor": "ojk@demo.com",
+      "hariLalu": 15,
+      "jam": "08:50:00",
+      "aksi": "cabut_izin",
+      "entitas": "penyelenggara",
+      "idEntitas": "10006",
+      "detail": null
+    },
+    {
+      "idAudit": "91011",
+      "emailAktor": "pengguna@demo.com",
+      "hariLalu": 6,
+      "jam": "16:20:00",
+      "aksi": "ekspor_laporan",
+      "entitas": "laporan",
+      "idEntitas": "92001",
+      "detail": {
+        "periodeAwal": null,
+        "periodeAkhir": null,
+        "filter": "Semua",
+        "format": "Excel"
+      }
+    },
+    {
+      "idAudit": "91012",
+      "emailAktor": "pengguna@demo.com",
+      "hariLalu": 1,
+      "jam": "07:55:00",
+      "aksi": "masuk",
+      "entitas": "pengguna",
+      "idEntitas": "1",
+      "detail": null
+    }
+  ],
+  "laporan": [
+    {
+      "idLaporan": "92001",
+      "emailPengguna": "pengguna@demo.com",
+      "periodeAwal": null,
+      "periodeAkhir": null,
+      "filter": "Semua",
+      "format": "Excel",
+      "hariLalu": 6,
+      "jam": "16:20:00"
+    },
+    {
+      "idLaporan": "92002",
+      "emailPengguna": "pengguna@demo.com",
+      "periodeAwal": null,
+      "periodeAkhir": null,
+      "filter": "Verifikasi",
+      "format": "PDF",
+      "hariLalu": 40,
+      "jam": "11:15:00"
+    },
+    {
+      "idLaporan": "92003",
+      "emailPengguna": "pengguna@demo.com",
+      "periodeAwal": null,
+      "periodeAkhir": null,
+      "filter": "Rekomendasi",
+      "format": "Excel",
+      "hariLalu": 18,
+      "jam": "13:05:00"
     }
   ]
 }

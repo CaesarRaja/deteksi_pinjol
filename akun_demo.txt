@@ -1,13 +1,17 @@
 AKUN DEMO
 
-1. Pengguna
+1. Pengguna (sudah terverifikasi + data uji lengkap)
 Email    : pengguna@demo.com
 Password : Pengguna123
 
-2. Penyelenggara
+2. Pengguna Baru (belum terverifikasi)
+Email    : pengguna.baru@demo.com
+Password : PenggunaBaru123
+
+3. Penyelenggara (punya 1 izin Legal + 1 Menunggu Verifikasi)
 Email    : penyelenggara@demo.com
 Password : Penyelenggara123
 
-3. OJK
+4. OJK
 Email    : ojk@demo.com
 Password : Ojk123

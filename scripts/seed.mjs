@@ -20,6 +20,16 @@ const koneksi = await mysql.createConnection({
   charset: "utf8mb4",
 });
 
+/** Tanggal YYYY-MM-DD menurut WIB, sekian hari ke belakang. */
+function tanggalDariHariLalu(offset) {
+  const d = new Date(Date.now() - Number(offset ?? 0) * 24 * 60 * 60 * 1000);
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta" }).format(d);
+}
+
+function waktuDariHariLalu(offset, jam = "09:00:00") {
+  return `${tanggalDariHariLalu(offset)} ${jam}`;
+}
+
 async function upsertAkun(akun) {
   const hash = await bcrypt.hash(akun.kataSandi, 10);
   await koneksi.execute(
@@ -45,6 +55,173 @@ async function upsertAkun(akun) {
     [akun.email],
   );
   return { ...akun, idPengguna: Number(rows[0].id_pengguna) };
+}
+
+async function seedProfil(akun) {
+  for (const p of data.profilPinjaman ?? []) {
+    const idPengguna = akun[p.emailPengguna]?.idPengguna;
+    if (!idPengguna) continue;
+    await koneksi.execute(
+      `INSERT INTO profil_pinjaman
+         (id_pengguna, penghasilan, pengeluaran, jumlah_pinjaman, tenor, profil_risiko)
+       VALUES (?, ?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE
+         penghasilan = VALUES(penghasilan),
+         pengeluaran = VALUES(pengeluaran),
+         jumlah_pinjaman = VALUES(jumlah_pinjaman),
+         tenor = VALUES(tenor),
+         profil_risiko = VALUES(profil_risiko)`,
+      [
+        idPengguna,
+        p.penghasilan,
+        p.pengeluaran,
+        p.jumlahPinjaman,
+        p.tenor,
+        p.profilRisiko,
+      ],
+    );
+  }
+  console.log(`  ✓ ${data.profilPinjaman?.length ?? 0} profil pinjaman`);
+}
+
+async function seedRiwayatVerifikasi(akun) {
+  for (const r of data.riwayatVerifikasi ?? []) {
+    const idPengguna = akun[r.emailPengguna]?.idPengguna;
+    if (!idPengguna) continue;
+    const idRiwayat = Number(r.idRiwayat);
+    await koneksi.execute(
+      `INSERT INTO riwayat_sistem (id_riwayat, id_pengguna, jenis, tanggal)
+       VALUES (?, ?, 'Verifikasi', ?)
+       ON DUPLICATE KEY UPDATE
+         id_pengguna = VALUES(id_pengguna),
+         jenis = VALUES(jenis),
+         tanggal = VALUES(tanggal)`,
+      [idRiwayat, idPengguna, tanggalDariHariLalu(r.hariLalu)],
+    );
+    await koneksi.execute(
+      `INSERT INTO hasil_verifikasi
+         (id_riwayat, nama_aplikasi, status_legal, izin_mencurigakan, peringatan, id_penyelenggara)
+       VALUES (?, ?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE
+         nama_aplikasi = VALUES(nama_aplikasi),
+         status_legal = VALUES(status_legal),
+         izin_mencurigakan = VALUES(izin_mencurigakan),
+         peringatan = VALUES(peringatan),
+         id_penyelenggara = VALUES(id_penyelenggara)`,
+      [
+        idRiwayat,
+        r.namaAplikasi,
+        r.statusLegal,
+        JSON.stringify(r.izinMencurigakan ?? []),
+        r.peringatan,
+        r.idPenyelenggara ? Number(r.idPenyelenggara) : null,
+      ],
+    );
+  }
+  console.log(`  ✓ ${data.riwayatVerifikasi?.length ?? 0} riwayat verifikasi`);
+}
+
+async function seedRiwayatRekomendasi(akun) {
+  for (const r of data.riwayatRekomendasi ?? []) {
+    const idPengguna = akun[r.emailPengguna]?.idPengguna;
+    if (!idPengguna) continue;
+    const idRiwayat = Number(r.idRiwayat);
+    await koneksi.execute(
+      `INSERT INTO riwayat_sistem (id_riwayat, id_pengguna, jenis, tanggal)
+       VALUES (?, ?, 'Rekomendasi', ?)
+       ON DUPLICATE KEY UPDATE
+         id_pengguna = VALUES(id_pengguna),
+         jenis = VALUES(jenis),
+         tanggal = VALUES(tanggal)`,
+      [idRiwayat, idPengguna, tanggalDariHariLalu(r.hariLalu)],
+    );
+    await koneksi.execute(
+      `INSERT INTO hasil_rekomendasi (id_riwayat, jumlah_pinjaman, tenor, profil_risiko)
+       VALUES (?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE
+         jumlah_pinjaman = VALUES(jumlah_pinjaman),
+         tenor = VALUES(tenor),
+         profil_risiko = VALUES(profil_risiko)`,
+      [idRiwayat, r.jumlahPinjaman, r.tenor, r.profilRisiko],
+    );
+    await koneksi.execute(
+      "DELETE FROM hasil_rekomendasi_item WHERE id_riwayat = ?",
+      [idRiwayat],
+    );
+    for (const item of r.items ?? []) {
+      await koneksi.execute(
+        `INSERT INTO hasil_rekomendasi_item
+           (id_riwayat, id_produk, peringkat, nilai_akhir, alasan, cocok)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+        [
+          idRiwayat,
+          Number(item.idProduk),
+          item.peringkat,
+          item.nilaiAkhir,
+          item.alasan,
+          item.cocok ? 1 : 0,
+        ],
+      );
+    }
+  }
+  console.log(`  ✓ ${data.riwayatRekomendasi?.length ?? 0} riwayat rekomendasi`);
+}
+
+async function seedAuditLog(akun) {
+  for (const a of data.auditLog ?? []) {
+    const idAktor = a.emailAktor ? akun[a.emailAktor]?.idPengguna ?? null : null;
+    await koneksi.execute(
+      `INSERT INTO audit_log
+         (id_audit, id_aktor, aksi, entitas, id_entitas, detail, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE
+         id_aktor = VALUES(id_aktor),
+         aksi = VALUES(aksi),
+         entitas = VALUES(entitas),
+         id_entitas = VALUES(id_entitas),
+         detail = VALUES(detail),
+         created_at = VALUES(created_at)`,
+      [
+        Number(a.idAudit),
+        idAktor,
+        a.aksi,
+        a.entitas,
+        a.idEntitas ?? null,
+        a.detail ? JSON.stringify(a.detail) : null,
+        waktuDariHariLalu(a.hariLalu, a.jam),
+      ],
+    );
+  }
+  console.log(`  ✓ ${data.auditLog?.length ?? 0} audit log`);
+}
+
+async function seedLaporan(akun) {
+  for (const l of data.laporan ?? []) {
+    const idPengguna = akun[l.emailPengguna]?.idPengguna;
+    if (!idPengguna) continue;
+    await koneksi.execute(
+      `INSERT INTO laporan
+         (id_laporan, id_pengguna, periode_awal, periode_akhir, filter, format, created_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE
+         id_pengguna = VALUES(id_pengguna),
+         periode_awal = VALUES(periode_awal),
+         periode_akhir = VALUES(periode_akhir),
+         filter = VALUES(filter),
+         format = VALUES(format),
+         created_at = VALUES(created_at)`,
+      [
+        Number(l.idLaporan),
+        idPengguna,
+        l.periodeAwal ?? null,
+        l.periodeAkhir ?? null,
+        l.filter,
+        l.format,
+        waktuDariHariLalu(l.hariLalu, l.jam),
+      ],
+    );
+  }
+  console.log(`  ✓ ${data.laporan?.length ?? 0} riwayat laporan`);
 }
 
 async function main() {
@@ -138,10 +315,29 @@ async function main() {
   }
   console.log(`  ✓ ${data.materiEdukasi.length} materi`);
 
+  console.log("→ Mengisi profil pinjaman...");
+  await seedProfil(akun);
+
+  console.log("→ Mengisi riwayat verifikasi...");
+  await seedRiwayatVerifikasi(akun);
+
+  console.log("→ Mengisi riwayat rekomendasi...");
+  await seedRiwayatRekomendasi(akun);
+
+  console.log("→ Mengisi audit log...");
+  await seedAuditLog(akun);
+
+  console.log("→ Mengisi riwayat laporan...");
+  await seedLaporan(akun);
+
   console.log("\nSeed selesai. Akun demo:");
   for (const a of data.akunDemo) {
     console.log(`  ${a.peran.padEnd(14)} ${a.email} / ${a.kataSandi}`);
   }
+  console.log("\nCatatan data uji:");
+  console.log("  • pengguna@demo.com sudah terverifikasi, punya profil, riwayat, dan laporan.");
+  console.log("  • pengguna.baru@demo.com belum terverifikasi untuk menguji UC-01.");
+  console.log("  • Penyelenggara memiliki 1 izin Legal dan 1 Menunggu Verifikasi.");
 }
 
 try {
