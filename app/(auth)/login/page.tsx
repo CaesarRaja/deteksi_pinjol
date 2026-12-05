@@ -5,16 +5,6 @@ import { useState, useTransition } from "react";
 import { masukAction } from "@/lib/actions/auth";
 import { Field, inputClass } from "@/components/ui";
 
-const akunDemo = [
-  { peran: "Pengguna", email: "pengguna@demo.com", kataSandi: "Pengguna123" },
-  {
-    peran: "Penyelenggara",
-    email: "penyelenggara@demo.com",
-    kataSandi: "Penyelenggara123",
-  },
-  { peran: "OJK", email: "ojk@demo.com", kataSandi: "Ojk123" },
-];
-
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [kataSandi, setKataSandi] = useState("");
@@ -28,12 +18,6 @@ export default function LoginPage() {
       const hasil = await masukAction({ email, kataSandi });
       if (!hasil.ok) setGalat(hasil.pesan);
     });
-  }
-
-  function isiDemo(akun: (typeof akunDemo)[number]) {
-    setEmail(akun.email);
-    setKataSandi(akun.kataSandi);
-    setGalat("");
   }
 
   return (
@@ -94,27 +78,6 @@ export default function LoginPage() {
             Daftar di sini
           </Link>
         </p>
-      </div>
-
-      <div className="bg-surface-container-lowest rounded-2xl shadow-sm p-5 mt-4">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-on-surface-variant mb-2">
-          Akun demo
-        </p>
-        <div className="flex flex-col gap-1.5">
-          {akunDemo.map((akun) => (
-            <button
-              key={akun.email}
-              type="button"
-              onClick={() => isiDemo(akun)}
-              className="flex items-center justify-between gap-2 rounded-lg bg-surface-container-low hover:bg-secondary-fixed px-3 py-2 text-left transition-colors"
-            >
-              <span className="text-xs font-medium text-primary">{akun.peran}</span>
-              <span className="text-[10px] text-on-surface-variant">
-                {akun.email} / {akun.kataSandi}
-              </span>
-            </button>
-          ))}
-        </div>
       </div>
     </div>
   );

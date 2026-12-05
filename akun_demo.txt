@@ -1,0 +1,13 @@
+AKUN DEMO
+
+1. Pengguna
+Email    : pengguna@demo.com
+Password : Pengguna123
+
+2. Penyelenggara
+Email    : penyelenggara@demo.com
+Password : Penyelenggara123
+
+3. OJK
+Email    : ojk@demo.com
+Password : Ojk123
