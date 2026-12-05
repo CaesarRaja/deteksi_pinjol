@@ -14,7 +14,7 @@ export default async function EdukasiPage() {
   return (
     <>
       <PageHeader
-        kode="UC-05 / Edukasi Risiko"
+        kode="Edukasi Risiko"
         badge="Perlindungan Konsumen"
         title="Edukasi Risiko Pinjol Ilegal"
         description="Pilih topik untuk mempelajari ciri-ciri pinjol ilegal, pentingnya izin OJK, izin aplikasi mencurigakan, dan prinsip kemampuan bayar."

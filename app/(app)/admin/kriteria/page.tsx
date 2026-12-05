@@ -12,7 +12,7 @@ export default async function AdminKriteriaPage() {
   return (
     <>
       <PageHeader
-        kode="UC-08"
+        kode="Kriteria & Bobot"
         badge="Kalibrasi Bobot • Metode SAW"
         title="Kriteria & Bobot Penilaian"
         description="Atur kriteria dan bobot penilaian rekomendasi. Total bobot wajib 100%. Perubahan langsung memengaruhi urutan produk pada halaman rekomendasi pengguna."

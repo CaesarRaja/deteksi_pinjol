@@ -20,7 +20,7 @@ export default async function AdminProdukPage() {
   return (
     <>
       <PageHeader
-        kode="UC-07 • Registrasi Produk"
+        kode="Registrasi Produk"
         badge="Katalog Produk Pinjaman"
         title="Produk Pinjaman"
         description={

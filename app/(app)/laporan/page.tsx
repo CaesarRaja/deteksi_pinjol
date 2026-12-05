@@ -18,7 +18,7 @@ export default async function LaporanPage() {
   return (
     <>
       <PageHeader
-        kode="UC-06 / Laporan"
+        kode="Laporan"
         badge="Ekspor PDF • Excel"
         title="Laporan Verifikasi & Rekomendasi"
         description="Rekap hasil verifikasi legalitas dan rekomendasi pinjaman pada periode tertentu. Pilih filter dan format ekspor yang diinginkan."

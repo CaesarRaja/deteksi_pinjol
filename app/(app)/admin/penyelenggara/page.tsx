@@ -18,7 +18,7 @@ export default async function AdminPenyelenggaraPage() {
   return (
     <>
       <PageHeader
-        kode={peran === "OJK" ? "UC-07 • UC-09" : "UC-07"}
+        kode={peran === "OJK" ? "Data Penyelenggara" : "Penyelenggara Saya"}
         badge="Portal Regulasi OJK"
         title={
           peran === "OJK"

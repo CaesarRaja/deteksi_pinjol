@@ -42,7 +42,7 @@ export default async function ProfilPage() {
   return (
     <>
       <PageHeader
-        kode="UC-02 / UC-10"
+        kode="Profil & Kebutuhan"
         badge="Validasi Kelengkapan Data"
         title="Profil & Kebutuhan Pinjaman"
         description="Isi data keuangan, kebutuhan pinjaman, dan profil risiko Anda. Sistem memvalidasi kelengkapan data sebelum menyimpannya ke database."
@@ -56,7 +56,7 @@ export default async function ProfilPage() {
           <div>
             <p className="text-sm font-semibold">Verifikasi identitas diperlukan</p>
             <p className="text-xs mt-0.5">
-              Selesaikan UC-01 terlebih dahulu.{" "}
+              Selesaikan verifikasi identitas terlebih dahulu.{" "}
               <Link href="/verifikasi" className="underline font-semibold">
                 Buka verifikasi identitas
               </Link>

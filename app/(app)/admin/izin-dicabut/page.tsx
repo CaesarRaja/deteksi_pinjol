@@ -17,7 +17,7 @@ export default async function AdminIzinDicabutPage() {
   return (
     <>
       <PageHeader
-        kode="UC-09"
+        kode="Izin Dicabut"
         badge="Pengawasan & Sanksi"
         title="Izin Dicabut"
         description="Daftar penyelenggara yang izinnya telah dicabut OJK. Produk dari penyelenggara ini otomatis dikeluarkan dari hasil rekomendasi pengguna."

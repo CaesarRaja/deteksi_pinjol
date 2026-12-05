@@ -17,7 +17,7 @@ export function ModalVerifikasi({ fitur }: { fitur: string }) {
           </div>
           <div>
             <span className="text-[10px] font-semibold uppercase tracking-widest text-secondary">
-              UC-01 • Wajib
+              Wajib
             </span>
             <h2
               id="judul-verifikasi-identitas"

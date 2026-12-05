@@ -16,8 +16,8 @@ export default async function LegalitasPage() {
 
   const header = (
     <PageHeader
-      kode="UC-03 / Kepatuhan Legalitas"
-      badge="UC-11 • UC-12 • UC-13 • UC-15"
+      kode="Kepatuhan Legalitas"
+      badge="Pencarian • Status Izin • Peringatan • Izin Aplikasi"
       title="Cek Legalitas Pinjol"
       description="Masukkan nama penyelenggara atau aplikasi pinjol untuk memeriksa status izin OJK-nya. Tambahkan daftar izin aplikasi untuk mendeteksi izin mencurigakan."
     >
@@ -63,7 +63,7 @@ export default async function LegalitasPage() {
               <strong className="text-primary">CA</strong>mera,{" "}
               <strong className="text-primary">MI</strong>krofon, dan{" "}
               <strong className="text-primary">LAN</strong>tikan Lokasi. Izin di luar
-              daftar ini ditandai sebagai mencurigakan (UC-15).
+              daftar ini ditandai sebagai mencurigakan.
             </p>
             <div className="flex flex-wrap gap-1.5">
               {izinDiperbolehkan.map((i) => (

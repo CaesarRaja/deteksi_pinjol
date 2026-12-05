@@ -10,7 +10,7 @@ export default async function VerifikasiPage() {
   return (
     <>
       <PageHeader
-        kode="UC-01 / Kepatuhan Identitas"
+        kode="Kepatuhan Identitas"
         badge="RegTech OJK POJK 10/2022"
         title="Verifikasi Identitas Pengguna"
         description="Cocokkan email dan nomor ponsel Anda dengan data akun untuk membuka akses penuh ke sistem rekomendasi pinjaman online legal berizin OJK."

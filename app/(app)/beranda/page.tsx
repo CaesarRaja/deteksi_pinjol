@@ -105,7 +105,7 @@ async function DashboardPengguna({ pengguna }: { pengguna: Pengguna }) {
             <p className="text-sm font-semibold">Verifikasi identitas dulu</p>
             <p className="text-xs mt-0.5">
               Fitur profil, cek legalitas, dan rekomendasi terbuka setelah identitas
-              Anda terverifikasi (UC-01).
+              Anda terverifikasi.
             </p>
           </div>
           <Link

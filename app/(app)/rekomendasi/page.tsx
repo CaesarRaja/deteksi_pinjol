@@ -17,7 +17,7 @@ export default async function RekomendasiPage() {
 
   const header = (
     <PageHeader
-      kode="UC-04 / UC-14"
+      kode="Rekomendasi Pinjaman"
       badge="SAW • Bobot OJK"
       title="Rekomendasi Pinjaman Legal"
       description="Sistem menghitung dan mengurutkan produk pinjaman dari penyelenggara berizin OJK berdasarkan profil risiko dan kemampuan bayar Anda."
@@ -55,7 +55,7 @@ export default async function RekomendasiPage() {
           <EmptyState
             icon="person_outline"
             title="Profil belum tersimpan"
-            description="Lengkapi profil dan kebutuhan pinjaman (UC-02) terlebih dahulu untuk mendapatkan rekomendasi."
+            description="Lengkapi profil dan kebutuhan pinjaman terlebih dahulu untuk mendapatkan rekomendasi."
             action={
               <Link
                 href="/profil"

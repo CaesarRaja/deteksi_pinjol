@@ -64,7 +64,7 @@ export async function simpanProfilAction(input: {
   if (pengguna.statusVerifikasi !== "Terverifikasi") {
     return {
       ok: false,
-      pesan: "Verifikasi identitas (UC-01) diperlukan sebelum menyimpan profil.",
+      pesan: "Verifikasi identitas diperlukan sebelum menyimpan profil.",
     };
   }
 
