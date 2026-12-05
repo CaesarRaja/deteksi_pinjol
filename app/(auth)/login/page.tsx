@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
-import { masukAction } from "@/lib/actions/auth";
+import { AuthVisual } from "@/components/AuthVisual";
+import { PasswordField } from "@/components/PasswordField";
 import { Field, inputClass } from "@/components/ui";
+import { masukAction } from "@/lib/actions/auth";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -21,8 +23,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="w-full max-w-md">
-      <div className="bg-surface-container-lowest rounded-2xl shadow-sm p-6 sm:p-8">
+    <div className="w-full max-w-5xl grid overflow-hidden rounded-2xl bg-surface-container-lowest shadow-sm lg:grid-cols-2">
+      <div className="p-6 sm:p-10">
         <span className="text-[10px] font-semibold uppercase tracking-widest text-secondary">
           Masuk
         </span>
@@ -44,16 +46,13 @@ export default function LoginPage() {
               onChange={(e) => setEmail(e.target.value)}
             />
           </Field>
-          <Field label="Kata Sandi" icon="lock">
-            <input
-              className={`${inputClass} pl-11`}
-              type="password"
-              autoComplete="current-password"
-              placeholder="Minimal 8 karakter"
-              value={kataSandi}
-              onChange={(e) => setKataSandi(e.target.value)}
-            />
-          </Field>
+          <PasswordField
+            label="Kata Sandi"
+            autoComplete="current-password"
+            placeholder="Minimal 8 karakter"
+            value={kataSandi}
+            onChange={(e) => setKataSandi(e.target.value)}
+          />
 
           {galat && (
             <div className="flex items-start gap-2 rounded-xl bg-error-container p-3 text-on-error-container">
@@ -79,6 +78,11 @@ export default function LoginPage() {
           </Link>
         </p>
       </div>
+
+      <AuthVisual
+        title="Pinjaman aman, data terlindungi."
+        description="Cek legalitas, kelola profil risiko, dan dapatkan rekomendasi pinjaman berizin OJK."
+      />
     </div>
   );
 }

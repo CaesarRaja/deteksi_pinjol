@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useState, useTransition } from "react";
-import { daftarAction } from "@/lib/actions/auth";
+import { AuthVisual } from "@/components/AuthVisual";
+import { PasswordField } from "@/components/PasswordField";
 import { Field, inputClass } from "@/components/ui";
+import { daftarAction } from "@/lib/actions/auth";
 
 export default function RegisterPage() {
   const [nama, setNama] = useState("");
@@ -24,8 +26,8 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="w-full max-w-md">
-      <div className="bg-surface-container-lowest rounded-2xl shadow-sm p-6 sm:p-8">
+    <div className="w-full max-w-5xl grid overflow-hidden rounded-2xl bg-surface-container-lowest shadow-sm lg:grid-cols-2">
+      <div className="p-6 sm:p-10">
         <span className="text-[10px] font-semibold uppercase tracking-widest text-secondary">
           Registrasi
         </span>
@@ -96,16 +98,14 @@ export default function RegisterPage() {
               }
             />
           </Field>
-          <Field label="Kata Sandi" hint="Minimal 8 karakter" icon="lock">
-            <input
-              className={`${inputClass} pl-11`}
-              type="password"
-              autoComplete="new-password"
-              placeholder="••••••••"
-              value={kataSandi}
-              onChange={(e) => setKataSandi(e.target.value)}
-            />
-          </Field>
+          <PasswordField
+            label="Kata Sandi"
+            hint="Minimal 8 karakter"
+            autoComplete="new-password"
+            placeholder="••••••••"
+            value={kataSandi}
+            onChange={(e) => setKataSandi(e.target.value)}
+          />
 
           {galat && (
             <div className="flex items-start gap-2 rounded-xl bg-error-container p-3 text-on-error-container">
@@ -133,6 +133,11 @@ export default function RegisterPage() {
           </Link>
         </p>
       </div>
+
+      <AuthVisual
+        title="Mulai perjalanan pinjaman yang aman."
+        description="Daftar sebagai pengguna atau penyelenggara, lalu kelola data dan rekomendasi sesuai peran Anda."
+      />
     </div>
   );
 }
